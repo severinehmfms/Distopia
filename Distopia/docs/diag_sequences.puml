@@ -1,0 +1,31 @@
+@startuml
+'https://plantuml.com/sequence-diagram
+
+actor Utilisateur
+
+participant "Navigateur" as Browser
+participant "DispatcherServlet (Controleur)" as Controller
+participant "Services (Couche métier)" as Services
+database "Repository, accès MariaDB" as DAO
+
+Utilisateur -> Browser : Accueil : Afficher les cinémas
+Browser -> Controller : GET /index/
+Controller -> Services : Appel de CinemaService
+Services -> DAO : Appel de CinemaRepository
+DAO --->> Services : Renvoie la liste des cinémas de la base
+Services --->> Controller : Renvoie la liste des cinémas
+Controller --->> Browser : Renvoie sur le template(index.html)
+Browser --->> Utilisateur : Affiche la page HTML
+
+Utilisateur -> Browser : Accueil : Afficher les films pour un cinéma
+Browser -> Controller : GET /films/
+Controller -> Services : Appel de MovieService
+Services -> DAO : Appel de MovieRepository
+DAO --->> Services : Renvoie la liste des films
+Services --->> Controller : Renvoie la liste des films
+Controller --->> Browser : Renvoie sur le template(films.html)
+Browser --->> Utilisateur : Affiche la page HTML
+
+
+
+@enduml

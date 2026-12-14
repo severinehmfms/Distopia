@@ -1,0 +1,33 @@
+@startuml
+'https://plantuml.com/use-case-diagram
+
+left to right direction
+
+actor "Utilisateur simple, connecté" as Utilisateur
+actor "Administrateur" as Admin
+
+rectangle "Distopia" {
+    usecase "Afficher les cinémas" as UC1
+    usecase "Afficher les films" as UC2
+    usecase "Gestion des villes" as UC3
+    usecase "Gestion des cinémas" as UC4
+    usecase "Ajouter une séance" as UC5
+}
+usecase "Authentification admin" as UC6
+
+"Distopia" -[hidden]-> UC6
+
+Utilisateur --> UC1
+Utilisateur --> UC2
+
+Admin --> UC1
+Admin --> UC2
+Admin --> UC3
+Admin --> UC4
+
+UC3 .> UC6 : <<include>>
+UC4 .> UC6 : <<include>>
+
+UC5 .> UC4 : <<extends>>
+
+@enduml

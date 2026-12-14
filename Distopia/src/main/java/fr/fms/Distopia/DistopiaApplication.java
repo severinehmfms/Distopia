@@ -1,13 +1,53 @@
 package fr.fms.Distopia;
 
+import fr.fms.Distopia.dao.CinemaRepository;
+import fr.fms.Distopia.dao.CityRepository;
+import fr.fms.Distopia.dao.MovieRepository;
+import fr.fms.Distopia.dao.SessionRepository;
+import fr.fms.Distopia.entities.Movie;
+import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 @SpringBootApplication
-public class DistopiaApplication {
+public class DistopiaApplication  implements CommandLineRunner {
 
-	public static void main(String[] args) {
+	private final CinemaRepository cinemaRepository;
+	private final CityRepository cityRepository;
+	private final MovieRepository movieRepository;
+	private final SessionRepository sessionRepository;
+
+	//Injection des dépendances
+    public DistopiaApplication(CinemaRepository cinemaRepository, CityRepository cityRepository, MovieRepository movieRepository, SessionRepository sessionRepository) {
+        this.cinemaRepository = cinemaRepository;
+        this.cityRepository = cityRepository;
+        this.movieRepository = movieRepository;
+        this.sessionRepository = sessionRepository;
+    }
+
+    public static void main(String[] args) {
 		SpringApplication.run(DistopiaApplication.class, args);
 	}
 
+	@Override
+	public void run(String... args) throws Exception {
+		/*
+		movieRepository.save(new Movie(null, "Les échos du passé"));
+		movieRepository.save(new Movie(null, "Inspector Gadget"));
+		movieRepository.save(new Movie(null, "Hamnet"));
+		movieRepository.save(new Movie(null, "Le Mage du Kremlin"));
+		movieRepository.save(new Movie(null, "Gourou"));
+		movieRepository.save(new Movie(null, "Marsupilami"));
+		movieRepository.save(new Movie(null, "Jumpers"));
+		movieRepository.save(new Movie(null, "Aucun autre choix"));
+		movieRepository.save(new Movie(null, "Hurlevent"));
+		movieRepository.save(new Movie(null, "La Bataille De Gaulle"));
+		movieRepository.save(new Movie(null, "Projet dernière chance"));
+		movieRepository.save(new Movie(null, "L’Odyssée"));
+		movieRepository.save(new Movie(null, "Les Rayons et les Ombres"));
+		movieRepository.save(new Movie(null, "Kill Bill: The Whole Bloody Affair"));
+		movieRepository.save(new Movie(null, "Marty Supreme"));
+		*/
+
+	}
 }

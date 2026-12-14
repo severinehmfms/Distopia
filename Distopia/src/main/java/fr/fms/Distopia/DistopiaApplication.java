@@ -4,6 +4,8 @@ import fr.fms.Distopia.dao.CinemaRepository;
 import fr.fms.Distopia.dao.CityRepository;
 import fr.fms.Distopia.dao.MovieRepository;
 import fr.fms.Distopia.dao.SessionRepository;
+import fr.fms.Distopia.entities.Cinema;
+import fr.fms.Distopia.entities.City;
 import fr.fms.Distopia.entities.Movie;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
@@ -32,6 +34,7 @@ public class DistopiaApplication  implements CommandLineRunner {
 	@Override
 	public void run(String... args) throws Exception {
 		/*
+		//Liste de films en dur
 		movieRepository.save(new Movie(null, "Les échos du passé"));
 		movieRepository.save(new Movie(null, "Inspector Gadget"));
 		movieRepository.save(new Movie(null, "Hamnet"));
@@ -48,6 +51,24 @@ public class DistopiaApplication  implements CommandLineRunner {
 		movieRepository.save(new Movie(null, "Kill Bill: The Whole Bloody Affair"));
 		movieRepository.save(new Movie(null, "Marty Supreme"));
 		*/
+/*
+		//Liste de villes en dur
+		City bayonne = new City();
+		bayonne.setName("Bayonne");
+		cityRepository.save(bayonne);
+
+		City bordeaux = new City();
+		bordeaux.setName("Bordeaux");
+		cityRepository.save(bordeaux);
+
+		City toulouse = new City();
+		toulouse.setName("Toulouse");
+		cityRepository.save(toulouse);
+
+		//Liste de cinémas en dur
+		cinemaRepository.save(new Cinema(null, "Cinéma prestige", "", bayonne));
+		cinemaRepository.save(new Cinema(null, "Cinéma des lutins", "", toulouse));
+*/
 
 	}
 }

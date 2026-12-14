@@ -1,11 +1,13 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}" >
+
 <head>
-    <meta charset="UTF-8">
-    <title>Cinémas</title>
-    <link rel="stylesheet" th:href="@{/css/bootstrap.min.css}">
+    <title>Nos articles</title>
 </head>
 <body>
+<main layout:fragment="content">
 
 
     <table class="table table-striped table-hover">
@@ -27,6 +29,9 @@
         </tbody>
     </table>
 
+
+
+</main>
 
 </body>
 </html>

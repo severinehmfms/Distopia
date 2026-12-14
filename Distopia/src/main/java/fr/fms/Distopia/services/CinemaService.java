@@ -1,7 +1,11 @@
 package fr.fms.Distopia.services;
 
 import fr.fms.Distopia.dao.CinemaRepository;
+import fr.fms.Distopia.entities.Cinema;
 import org.springframework.stereotype.Service;
+
+import java.util.List;
+import java.util.Optional;
 
 @Service
 public class CinemaService {
@@ -10,6 +14,23 @@ public class CinemaService {
     //Injection des dépendances
     public CinemaService(CinemaRepository cinemaRepository) {
         this.cinemaRepository = cinemaRepository;
+    }
+
+    /**
+     * Fonction qui va retourner un cinéma à partir de son id
+     * @param id
+     * @return Optional<Cinema>
+     */
+    public Optional<Cinema> getCinemaById(Long id) {
+        return cinemaRepository.findById(id);
+    }
+
+    /**
+     * Fonction qui va retourner la liste de tous les cinémas
+     * @return List<Cinema>
+     */
+    public List<Cinema> getAllCinemas() {
+        return cinemaRepository.findAll();
     }
 
 

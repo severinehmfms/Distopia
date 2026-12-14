@@ -3,11 +3,14 @@ package fr.fms.Distopia.entities;
 import jakarta.persistence.*;
 import lombok.*;
 
+import javax.management.ConstructorParameters;
 import java.util.Collection;
 
 @Entity
 @AllArgsConstructor
 @NoArgsConstructor
+//@RequiredArgsConstructor
+
 @ToString
 @Getter
 @Setter

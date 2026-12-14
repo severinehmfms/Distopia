@@ -69,6 +69,26 @@ public class DistopiaApplication  implements CommandLineRunner {
 		cinemaRepository.save(new Cinema(null, "Cinéma prestige", "", bayonne));
 		cinemaRepository.save(new Cinema(null, "Cinéma des lutins", "", toulouse));
 */
+		/*
+		City paris = new City();
+		paris.setName("Paris");
+		cityRepository.save(paris);
+		cinemaRepository.save(new Cinema(null, "Cinéma prestige", "", paris));
+		cinemaRepository.save(new Cinema(null, "Cinéma des lumières", "", paris));
+		cinemaRepository.save(new Cinema(null, "Cinéma des étoiles", "", paris));
+		cinemaRepository.save(new Cinema(null, "Cinéma filant", "", paris));
+		cinemaRepository.save(new Cinema(null, "Ciné des petits lapins", "", paris));
+		cinemaRepository.save(new Cinema(null, "Cinéma astéroïdal", "", paris));
+		cinemaRepository.save(new Cinema(null, "Cinéma merveilleux", "", paris));
+		cinemaRepository.save(new Cinema(null, "Cinéma prestigieux", "", paris));
+		cinemaRepository.save(new Cinema(null, "Cinéma extraordinaire", "", paris));
+		cinemaRepository.save(new Cinema(null, "Cinéma incroyable", "", paris));
+		cinemaRepository.save(new Cinema(null, "Cinéma prodigieux", "", paris));
+		cinemaRepository.save(new Cinema(null, "Cinéma époustouflant", "", paris));
+		*/
+
+
+
 
 	}
 }

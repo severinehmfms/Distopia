@@ -2,6 +2,10 @@ package fr.fms.Distopia.services;
 
 import fr.fms.Distopia.dao.CinemaRepository;
 import fr.fms.Distopia.entities.Cinema;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -31,6 +35,21 @@ public class CinemaService {
      */
     public List<Cinema> getAllCinemas() {
         return cinemaRepository.findAll();
+    }
+
+    /**
+     * Fonction qui va retourner la liste des cineméas, en gérant la pagination
+     * @param page
+     * @param size
+     * @return Page<Cinema>
+     */
+    public Page<Cinema> getCinemasByPage(int page, int size) {
+        Pageable pageable = PageRequest.of(
+                page,
+                size,
+                Sort.by("id")
+        );
+        return cinemaRepository.findAll(pageable);
     }
 
 

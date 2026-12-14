@@ -1,0 +1,33 @@
+@startuml
+
+left to right direction
+
+class City {
+    name
+}
+
+class Cinema {
+    name
+    address
+}
+
+class Movie {
+    name
+    length
+}
+
+class Session {
+    movie: ForeignKey
+    cinema: ForeignKey
+    date: DateField
+    startTime: TimeField
+}
+
+' Relations entre les classes
+
+City "1" -- "1..*" Cinema
+Cinema "1" -- "1..*" Session
+Session "0..*" -- "1" Movie
+
+
+@enduml

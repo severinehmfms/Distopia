@@ -18,4 +18,11 @@ public interface CinemaRepository extends JpaRepository<Cinema, Long> {
     //On récupère la liste de tous les articles, en gérant la pagination
     public Page<Cinema> findAll(Pageable pageable);
 
+    //Méthode qui récupère la liste des cinémas, avec une recherche de mot clé pour le nom
+    Page<Cinema> findByNameContains(String keyword, Pageable pageable);
+
+    //Méthode qui récupère la liste des cinémas, avec la recherche par mot clé ET la recherche par l'id de la ville
+    Page<Cinema> findByNameContainsAndCity_Id(String keyword, Long id, Pageable pageable);
+
+
 }

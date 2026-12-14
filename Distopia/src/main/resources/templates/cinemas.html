@@ -9,42 +9,67 @@
 <body>
 <main layout:fragment="content">
 
+    <div class="container mt-4">
+        <div class="card border-primary">
 
-    <table class="table table-striped table-hover">
-        <thead>
-        <tr>
-            <th>ID</th>
-            <th>Nom</th>
-            <th>Ville</th>
-        </tr>
-        </thead>
-        <tbody>
-        <tr th:each="cinema : ${listCinemas}">
-            <td th:text="${cinema.id}"></td>
-            <td th:text="${cinema.name}"></td>
-            <td th:if="${cinema.city != null}"  th:text="${cinema.city.name}"></td>
-            <td th:unless="${cinema.city != null}">Non renseignée!</td>
-            </td>
-        </tr>
-        </tbody>
-    </table>
+            <div class="card-header bg-primary texte-white">
+                Liste des articles
+            </div>
+
+            <div class="card-body">
+
+                <form th:action="@{/index}" method="get">
+                    <div class="input-group mb-3">
+                        <input id="keyword"
+                               type="text"
+                               name="keyword"
+                               class="form-control"
+                               th:value="${keyword}">
+                        <input type="hidden" name="cityChoice" th:value="${cityChoice}">
+                        <button type="submit" class="btn btn-primary">
+                            Rechercher
+                        </button>
+                    </div>
+                </form>
+
+                <table class="table table-striped table-hover">
+                    <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nom</th>
+                        <th>Ville</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="cinema : ${listCinemas}">
+                        <td th:text="${cinema.id}"></td>
+                        <td th:text="${cinema.name}"></td>
+                        <td th:if="${cinema.city != null}"  th:text="${cinema.city.name}"></td>
+                        <td th:unless="${cinema.city != null}">Non renseignée!</td>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
 
 
+            <nav th:if="${listCinemas.totalPages > 0}">
+                <ul class="pagination">
+                    <li class="page-item"
+                        th:each="i : ${#numbers.sequence(0, listCinemas.totalPages - 1)}"
+                        th:classappend="${i == listCinemas.number} ? 'active' : ''" >
 
-    <nav th:if="${listCinemas.totalPages > 0}">
-        <ul class="pagination">
-            <li class="page-item"
-                th:each="i : ${#numbers.sequence(0, listCinemas.totalPages - 1)}"
-                th:classappend="${i == listCinemas.number} ? 'active' : ''" >
+                        <a class="page-link"
+                           th:href="@{/index(page=${i}, keyword=${keyword}, cityChoice=${cityChoice})}"
+                           th:text="${i + 1}">
+                        </a>
 
-                <a class="page-link"
-                   th:href="@{/index(page=${i}, keyword=${keyword}, cityChoice=${cityChoice})}"
-                   th:text="${i + 1}">
-                </a>
+                    </li>
+                </ul>
+            </nav>
 
-            </li>
-        </ul>
-    </nav>
+        </div>
+    </div>
 
 </main>
 

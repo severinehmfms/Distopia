@@ -52,5 +52,16 @@ public class CinemaService {
         return cinemaRepository.findAll(pageable);
     }
 
+    /**
+     * Fonction qui va retourner la liste des cinémas par mot clé ET par id de la ville, avec pagination
+     */
+    public Page<Cinema> searchCinemas(String keyword, int page, int size, int city){
+        if (city != 0){
+            return cinemaRepository.findByNameContainsAndCity_Id(keyword, (long) city, PageRequest.of(page, size));
+        }else{
+            return cinemaRepository.findByNameContains(keyword, PageRequest.of(page, size));
+        }
+    }
+
 
 }

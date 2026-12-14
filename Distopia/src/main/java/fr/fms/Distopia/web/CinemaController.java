@@ -35,30 +35,27 @@ public class CinemaController {
 
     @GetMapping("/index")
     public String index(Model model,
-                        @RequestParam(name="page", defaultValue="0")int page
-                       // @RequestParam(name="keyword", defaultValue="")String keyword,
-                       // @RequestParam(name="cityChoice", defaultValue="0")int cityChoice
+                        @RequestParam(name="page", defaultValue="0")int page,
+                        @RequestParam(name="keyword", defaultValue="")String keyword,
+                        @RequestParam(name="cityChoice", defaultValue="0")int cityChoice
     ){
 
         //On va récupérer la liste des catégories pour le choix de la catégorie
         List<City> cities = cityService.getAllCities();
 
-        Page<Cinema> cinemas = cinemaService.getCinemasByPage(page, 6);
+        //Page<Cinema> cinemas = cinemaService.getCinemasByPage(page, 6);
         //On récupère la liste des cinémas qui correspondent aux critères de recherche
-        //Page<Cinema> cinemas = cinemaService.searchCinemas(keyword, page, 5, cityChoice);
+        Page<Cinema> cinemas = cinemaService.searchCinemas(keyword, page, 5, cityChoice);
 
         //On envoie au template la liste des cinémas
         model.addAttribute("listCinemas", cinemas);
 
         //On envoie au template le mot clé pour retourner sur la bonne page tout le temps
-        //model.addAttribute("keyword", keyword);
+        model.addAttribute("keyword", keyword);
 
         //On envoie au template la liste des villes et la ville choisie du formulaire de recherche
         model.addAttribute("listCities", cities);
-        //model.addAttribute("cityChoice", cityChoice);
-
-        model.addAttribute("cityChoice", "");
-        model.addAttribute("keyword", "");
+        model.addAttribute("cityChoice", cityChoice);
 
         return "cinemas"; //On renvoit sur le template cinemas.html
     }

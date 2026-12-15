@@ -18,6 +18,9 @@
 
             <div class="card-body">
 
+
+                <a class="nav-link" th:href="@{/cinema}"> Ajouter un cinéma </a>
+
                 <form th:action="@{/index}" method="get">
                     <div class="input-group mb-3">
                         <input id="keyword"
@@ -56,7 +59,19 @@
                         <td th:text="${cinema.name}"></td>
                         <td th:if="${cinema.city != null}"  th:text="${cinema.city.name}"></td>
                         <td th:unless="${cinema.city != null}">Non renseignée!</td>
+
+                        <td>
+                            <form th:action="@{/delete}" method="post" onsubmit="return confirm('Êtes‑vous sûr de vouloir supprimer ce cinéma ?');">
+                                <input type="hidden" name="id" th:value="${cinema.id}">
+                                <input type="hidden" name="page" th:value="${listCinemas.number}">
+                                <input type="hidden" name="keyword" th:value="${keyword}">
+                                <input type="hidden" name="cityChoice" th:value="${cityChoice}">
+                                <button type="submit" class="btn btn-danger"> Supprimer </button>
+                            </form>
                         </td>
+
+
+
                     </tr>
                     </tbody>
                 </table>

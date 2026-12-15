@@ -7,8 +7,13 @@ import fr.fms.Distopia.services.CityService;
 import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
+import jakarta.validation.Valid;
 
 import java.util.List;
 
@@ -59,5 +64,99 @@ public class CinemaController {
 
         return "cinemas"; //On renvoit sur le template cinemas.html
     }
+
+
+    @PostMapping("/delete")
+    public String deleteCinema(
+            @RequestParam("id") Long id,
+            @RequestParam(name="page", defaultValue="0")int page,
+            @RequestParam(name="keyword", defaultValue="")String keyword,
+            @RequestParam(name="cityChoice", defaultValue="0")int cityChoice,
+            RedirectAttributes redirectAttributes
+    ){
+
+        //On supprime l'article
+        cinemaService.deleteCinema(id);
+
+        //On renvoie les informations de la page pour retourner sur la bonne page
+        redirectAttributes.addAttribute("page",page);
+        redirectAttributes.addAttribute("keyword", keyword);
+        redirectAttributes.addAttribute("cityChoice", cityChoice);
+
+        //On retourne sur la page index
+        return "redirect:/index";
+    }
+
+    /**
+     * Pour la création/modification
+     * @param model
+     * @return
+     */
+    @GetMapping("/cinema")
+    public String cinema(Model model,
+                          @RequestParam(name="id", required=false) Long id,
+                          @RequestParam(name="page", defaultValue="0")int page,
+                          @RequestParam(name="keyword", defaultValue="")String keyword,
+                          @RequestParam(name="cityChoice", defaultValue="0")int cityChoice
+    ){
+
+        //On va récupérer la liste des villes pour le choix de la ville
+        List<City> cities = cityService.getAllCities();
+
+        //On envoie au template l'article à créer
+        model.addAttribute("cinema", new Cinema());
+
+        //On envoie au template la liste des catégories et la catégorie sélectionnée pour l'activation
+        model.addAttribute("listCities", cities);
+
+        //On envoie les informations pour retourner sur la bonne page après
+        model.addAttribute("page", page);
+        model.addAttribute("cityChoice", cityChoice);
+        model.addAttribute("keyword", keyword);
+
+        return "cinema";
+    }
+
+
+    @PostMapping("/save")
+    public String saveCinema(@ModelAttribute("cinema") @Valid Cinema cinema, BindingResult bindingResult,
+                              @RequestParam(name="page", defaultValue="0")int page,
+                              @RequestParam(name="keyword", defaultValue="")String keyword,
+                              @RequestParam(name="cityChoice", defaultValue="0")int cityChoice,
+                              RedirectAttributes redirectAttributes,
+                              Model model //On remet le modèle pour en cas d'erreur pouvoir renvoyer des informations...
+    ){
+
+        //On vérifie si pas d'erreur dans le formulaire
+        if (bindingResult.hasErrors()){
+            //ATTENTION Il faut renvoyer aussi la liste des villes quand il y a une erreur sinon on perd la liste déroulante...
+            //On va récupérer la liste des catégories pour le choix de la catégorie
+            List<City> cities = cityService.getAllCities();
+
+            //On envoie au template la liste des villes
+            model.addAttribute("listCities", cities);
+
+            // Informations de pagination et de recherche (mot clé et la ville sélectionnés pour la recherche)
+            model.addAttribute("page", page);
+            model.addAttribute("keyword", keyword);
+            model.addAttribute("cityChoice", cityChoice);
+
+            //Si on a au moins une erreur on retourne sur le formulaire
+            return "cinema";
+        }
+
+        //On enregistre l'article (création ou modification)
+        cinemaService.saveCinema(cinema);
+
+        //On renvoie les informations pour la page
+        redirectAttributes.addAttribute("page",page);
+        redirectAttributes.addAttribute("keyword", keyword);
+        redirectAttributes.addAttribute("cityChoice", cityChoice);
+
+        //On redirige sur la page index
+        return "redirect:/index";
+    }
+
+
 
 }

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}" >
+
+<head>
+    <title>Distopia</title>
+</head>
+<body>
+
+<main layout:fragment="content">
+
+    <form th:action="@{/save}"
+          th:object="${cinema}"
+          method="post">
+
+        <input type="hidden" name="id" th:value="${cinema.id}">
+
+        <input type="hidden" name="page" th:value="${page}">
+        <input type="hidden" name="keyword" th:value="${keyword}">
+        <input type="hidden" name="cityChoice" th:value="${cityChoice}">
+
+        <div class="mb-3">
+            <label for="name" class="form-label">
+                Nom
+            </label>
+            <input type="text" class="form-control" th:field="*{name}" th:errorclass="is-invalid">
+            <div class="invalid-feedback" th:errors="*{name}"></div>
+        </div>
+
+        <div class="mb-3">
+            <label for="city" class="form-label">
+                Catégorie
+            </label>
+            <select th:field="*{city}" class="form-select" th:errorclass="is-invalid">
+                <option value="">-- Choisir une ville --</option>
+
+                <option th:each="city : ${listCities}"
+                        th:value="${city.id}"
+                        th:text="${city.name}">
+                </option>
+            </select>
+
+        </div>
+
+        <button type="submit" class="btn btn-primary">
+            Enregistrer
+        </button>
+    </form>
+
+
+</main>
+
+</body>
+</html>

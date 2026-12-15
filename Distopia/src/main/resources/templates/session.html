@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}" >
+
+<head>
+    <title>Distopia</title>
+</head>
+<body>
+
+<main layout:fragment="content">
+
+    <form th:action="@{/saveSession}"
+          th:object="${session}"
+          method="post">
+
+        <input type="hidden" name="page" th:value="${page}">
+        <input type="hidden" name="keyword" th:value="${keyword}">
+        <input type="hidden" name="cityChoice" th:value="${cityChoice}">
+
+        <input type="hidden" name="cinemaId" th:value="${cinemaselect.id}">
+
+        <div class="mb-3">
+            <label for="date" class="form-label">
+                Date
+            </label>
+            <input type="text" class="form-control" th:field="*{date}" th:errorclass="is-invalid">
+            <div class="invalid-feedback" th:errors="*{date}"></div>
+        </div>
+
+        <div class="mb-3">
+            <label for="startTime" class="form-label">
+                startTime
+            </label>
+            <input type="text" class="form-control" th:field="*{startTime}" th:errorclass="is-invalid">
+            <div class="invalid-feedback" th:errors="*{startTime}"></div>
+        </div>
+
+        <div class="mb-3">
+            <label for="movie" class="form-label">
+                Film
+            </label>
+            <select th:field="*{movie}" class="form-select" th:errorclass="is-invalid">
+                <option value="">-- Choisir un film --</option>
+
+                <option th:each="movie : ${listMovies}"
+                        th:value="${movie.id}"
+                        th:text="${movie.name}">
+                </option>
+            </select>
+        </div>
+
+        <input type="hidden" th:field="*{cinema}" name="id" th:value="${cinemaselect.id}">
+
+
+        <button type="submit" class="btn btn-primary">
+            Enregistrer
+        </button>
+    </form>
+
+
+</main>
+
+</body>
+</html>

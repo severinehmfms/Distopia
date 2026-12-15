@@ -1,6 +1,7 @@
 package fr.fms.Distopia.entities;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.NotNull;
 import lombok.*;
 
 import java.time.LocalDate;
@@ -17,7 +18,10 @@ public class Session {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @NotNull(message = "La date est obligatoire")
     private LocalDate date;
+
+    @NotNull(message = "L'heure de départ est obligatoire")
     private LocalTime startTime;
 
     //Film

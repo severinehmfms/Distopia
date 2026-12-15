@@ -76,7 +76,7 @@ public class CinemaController {
             RedirectAttributes redirectAttributes
     ){
 
-        //On supprime l'article
+        //On supprime le cinéma
         cinemaService.deleteCinema(id);
 
         //On renvoie les informations de la page pour retourner sur la bonne page
@@ -89,7 +89,7 @@ public class CinemaController {
     }
 
     /**
-     * Formulaire pour la création en GET
+     * Formulaire pour la création d'un cinéma (en GET)
      * @param model
      * @return
      */
@@ -104,13 +104,13 @@ public class CinemaController {
         //On va récupérer la liste des villes pour le choix de la ville
         List<City> cities = cityService.getAllCities();
 
-        //On envoie au template l'article à créer
+        //On envoie au template le cinéma à créer
         model.addAttribute("cinema", new Cinema());
 
-        //On envoie au template la liste des catégories et la catégorie sélectionnée pour l'activation
+        //On envoie au template la liste des villes et la ville sélectionnée
         model.addAttribute("listCities", cities);
 
-        //On envoie les informations pour retourner sur la bonne page après
+        //On envoie les informations de recherche pour retourner sur la bonne page après
         model.addAttribute("page", page);
         model.addAttribute("cityChoice", cityChoice);
         model.addAttribute("keyword", keyword);
@@ -147,7 +147,7 @@ public class CinemaController {
             model.addAttribute("cinema", cinema);
         }
 
-        //On va récupérer la liste des catégories pour le choix de la ville
+        //On va récupérer la liste des villes pour le choix de la ville
         List<City> cities = cityService.getAllCities();
 
         //On envoie au template la liste des cinémas et le cinéma sélectionné

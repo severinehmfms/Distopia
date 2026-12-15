@@ -22,7 +22,7 @@
 
         <div class="mb-3">
             <label for="date" class="form-label">
-                Date
+                Date au format dd/MM/yyyy
             </label>
             <input type="text" class="form-control" th:field="*{date}" th:errorclass="is-invalid">
             <div class="invalid-feedback" th:errors="*{date}"></div>
@@ -30,7 +30,7 @@
 
         <div class="mb-3">
             <label for="startTime" class="form-label">
-                startTime
+                Heure de la séance au format HH:mm
             </label>
             <input type="text" class="form-control" th:field="*{startTime}" th:errorclass="is-invalid">
             <div class="invalid-feedback" th:errors="*{startTime}"></div>

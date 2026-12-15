@@ -51,7 +51,7 @@ public class CinemaController {
 
         //Page<Cinema> cinemas = cinemaService.getCinemasByPage(page, 6);
         //On récupère la liste des cinémas qui correspondent aux critères de recherche
-        Page<Cinema> cinemas = cinemaService.searchCinemas(keyword, page, 5, cityChoice);
+        Page<Cinema> cinemas = cinemaService.searchCinemas(keyword, page, 6, cityChoice);
 
         //On envoie au template la liste des cinémas
         model.addAttribute("listCinemas", cinemas);

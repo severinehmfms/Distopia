@@ -34,7 +34,7 @@ public class SessionController {
 
     @PostMapping("/session")
     public String addSession(Model model,
-                             @RequestParam(name="id", required=false) Long id,
+                             @RequestParam(name="id", required=false) Long id,  //Id du cinéma envoyé par le lien
                              @RequestParam(name="page", defaultValue="0")int page,
                              @RequestParam(name="keyword", defaultValue="")String keyword,
                              @RequestParam(name="cityChoice", defaultValue="0")int cityChoice,
@@ -42,10 +42,16 @@ public class SessionController {
     ){
         Cinema cinema;
         String error = "";
+
+        Session session = new Session();
+
         //On récupère le cinéma par son id si l'id est présent (si on ajoute une séance pour un cinéma donné de base)
         Optional<Cinema> cinemaOptional = cinemaService.getCinemaById(id);
         if (cinemaOptional.isPresent()){
+            System.out.println("On va créer une séance pour le cinéma numéro " + id);
             cinema = cinemaOptional.get();
+
+            session.setCinema(cinema);
 
             //On envoie au template le cinéma sélectionné
             model.addAttribute("cinemaselect", cinema);
@@ -55,11 +61,17 @@ public class SessionController {
         //On va récupérer la liste des films pour la liste déroulante
         List<Movie> movies = movieService.getAllMovies();
 
+        //On va récupérer la liste des cinémas pour la liste déroulante
+        List<Cinema> lstCinemas = cinemaService.getAllCinemas();
+
         //On envoie au template la liste des films
         model.addAttribute("listMovies", movies);
 
+        //On envoie au template la liste des films
+        model.addAttribute("listCinemas", lstCinemas);
+
         //On envoie au template la session
-        model.addAttribute("session", new Session());
+        model.addAttribute("session", session);
 
         //On envoie les informations pour retourner sur la bonne page après
         model.addAttribute("page", page);
@@ -86,6 +98,11 @@ public class SessionController {
             List<Movie> movies = movieService.getAllMovies();
             //On envoie au template la liste des films
             model.addAttribute("listMovies", movies);
+
+            //On va récupérer la liste des cinémas pour la liste déroulante
+            List<Cinema> lstCinemas = cinemaService.getAllCinemas();
+            //On envoie au template la liste des cinémas
+            model.addAttribute("listCinemas", lstCinemas);
 
             // On récupère le cinéma concerné aussi
             Cinema cinema = cinemaService.getCinemaById(cinemaId).orElseThrow();

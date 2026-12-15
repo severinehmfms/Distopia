@@ -29,10 +29,12 @@ public class Session {
 
     //Film
     @ManyToOne
+    @NotNull(message = "Le film est obligatoire")
     private Movie movie;      //plusieurs sessions sont liés à un seul film
 
     //Cinéma
     @ManyToOne
+    @NotNull(message = "Le cinéma est obligatoire")
     private Cinema cinema;    //plusieurs sessions sont liés à un seul cinéma
 
 }

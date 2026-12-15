@@ -21,6 +21,22 @@
         <input type="hidden" name="cinemaId" th:value="${cinemaselect.id}">
 
         <div class="mb-3">
+            <label for="cinema" class="form-label">
+                Cinéma N°<p th:text="${cinemaselect.id}"></p>
+            </label>
+            <select th:field="*{cinema}" class="form-select" th:errorclass="is-invalid">
+                <option value="">-- Choisir un cinéma --</option>
+
+                <option th:each="cinema : ${listCinemas}"
+                        th:value="${cinema.id}"
+                        th:text="${cinema.name}" >
+                </option>
+            </select>
+            <div class="invalid-feedback" th:errors="*{cinema}"></div>
+        </div>
+
+
+        <div class="mb-3">
             <label for="date" class="form-label">
                 Date au format dd/MM/yyyy
             </label>
@@ -48,10 +64,8 @@
                         th:text="${movie.name}">
                 </option>
             </select>
+            <div class="invalid-feedback" th:errors="*{movie}"></div>
         </div>
-
-        <input type="hidden" th:field="*{cinema}" name="id" th:value="${cinemaselect.id}">
-
 
         <button type="submit" class="btn btn-primary">
             Enregistrer

@@ -2,6 +2,7 @@ package fr.fms.Distopia.services;
 
 import fr.fms.Distopia.dao.CinemaRepository;
 import fr.fms.Distopia.dao.CityRepository;
+import fr.fms.Distopia.entities.Cinema;
 import fr.fms.Distopia.entities.City;
 import org.springframework.stereotype.Service;
 
@@ -33,4 +34,22 @@ public class CityService {
         return cityRepository.findAllByOrderByIdAsc();
     }
 
+    /**
+     * Fonction pour la suppression d'une ville
+     * @param id
+     */
+    public void deleteCity(Long id) {
+        cityRepository.deleteById(id);
+    }
+
+    /**
+     * Fonction pour sauvegarder une ville
+     * @param city
+     */
+    public void saveCity(City city) {
+        cityRepository.save(city);
+    }
+
+
 }
+

@@ -63,5 +63,22 @@ public class CinemaService {
         }
     }
 
+    /**
+     * Fonction pour la suppression d'un cinéma
+     * @param id
+     */
+    public void deleteCinema(Long id) {
+        //TODO Si un cinéma contient des séances il faut aussi les supprimer : normalement c'est bon il faudra vérifier
+        cinemaRepository.deleteById(id);
+    }
+
+    /**
+     * Fonction pour sauvegarder un cinéma
+     * @param cinema
+     */
+    public void saveCinema(Cinema cinema) {
+        cinemaRepository.save(cinema);
+    }
+
 
 }

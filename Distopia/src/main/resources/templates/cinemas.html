@@ -70,7 +70,15 @@
                             </form>
                         </td>
 
-
+                        <td>
+                            <form th:action="@{/cinema}" method="post">
+                                <input type="hidden" name="id" th:value="${cinema.id}">
+                                <input type="hidden" name="page" th:value="${listCinemas.number}">
+                                <input type="hidden" name="keyword" th:value="${keyword}">
+                                <input type="hidden" name="cityChoice" th:value="${cityChoice}">
+                                <button type="submit" class="btn btn-primary"> Modifier </button>
+                            </form>
+                        </td>
 
                     </tr>
                     </tbody>

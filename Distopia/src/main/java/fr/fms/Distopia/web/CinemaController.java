@@ -16,6 +16,7 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import jakarta.validation.Valid;
 
 import java.util.List;
+import java.util.Optional;
 
 @Controller
 public class CinemaController {
@@ -88,7 +89,7 @@ public class CinemaController {
     }
 
     /**
-     * Pour la création/modification
+     * Formulaire pour la création en GET
      * @param model
      * @return
      */
@@ -117,6 +118,48 @@ public class CinemaController {
         return "cinema";
     }
 
+    /**
+     * Formulaire pour la modification (en POST) d'un cinéma
+     * @param model
+     * @param id
+     * @param page
+     * @param keyword
+     * @param cityChoice
+     * @param redirectAttributes
+     * @return
+     */
+    @PostMapping("/cinema")
+    public String updateCinema(Model model,
+                                @RequestParam("id") Long id,
+                                @RequestParam(name="page", defaultValue="0")int page,
+                                @RequestParam(name="keyword", defaultValue="")String keyword,
+                                @RequestParam(name="cityChoice", defaultValue="0")int cityChoice,
+                                RedirectAttributes redirectAttributes
+    ){
+        Cinema cinema;
+        String error = "";
+        //On récupère le cinéma par son id
+        Optional<Cinema> cinemaOptional = cinemaService.getCinemaById(id);
+        if (cinemaOptional.isPresent()){
+            cinema = cinemaOptional.get();
+
+            //On envoie au template le cinéma à créer
+            model.addAttribute("cinema", cinema);
+        }
+
+        //On va récupérer la liste des catégories pour le choix de la ville
+        List<City> cities = cityService.getAllCities();
+
+        //On envoie au template la liste des cinémas et le cinéma sélectionné
+        model.addAttribute("listCities", cities);
+
+        //On envoie les informations pour retourner sur la bonne page après
+        model.addAttribute("page", page);
+        model.addAttribute("cityChoice", cityChoice);
+        model.addAttribute("keyword", keyword);
+
+        return "cinema";
+    }
 
     @PostMapping("/save")
     public String saveCinema(@ModelAttribute("cinema") @Valid Cinema cinema, BindingResult bindingResult,

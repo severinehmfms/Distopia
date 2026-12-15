@@ -27,4 +27,5 @@ public class Session {
     //Cinéma
     @ManyToOne
     private Cinema cinema;    //plusieurs sessions sont liés à un seul cinéma
+
 }

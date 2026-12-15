@@ -1,33 +1,82 @@
 @startuml
 
-left to right direction
+package "Application" {
 
-class City {
-    name
 }
 
-class Cinema {
-    name
-    address
+package "Services" #E3DFF2 {
+    class CityService{
+
+    }
+    class CinemaService{
+
+    }
+    class SessionService{
+
+    }
+    class MovieService{
+
+    }
 }
 
-class Movie {
-    name
-    length
+package "Model" #DDDDDD {
+    City-right[hidden]-Cinema
+    Cinema-right[hidden]-Session
+    Movie-right[hidden]-Session
+    class City {
+        name
+    }
+    class Cinema {
+        name
+        address
+    }
+    class Movie {
+        name
+        length
+    }
+    class Session {
+        movie: ForeignKey
+        cinema: ForeignKey
+        date: DateField
+        startTime: TimeField
+    }
 }
 
-class Session {
-    movie: ForeignKey
-    cinema: ForeignKey
-    date: DateField
-    startTime: TimeField
+package "Repository" #FCF4F2 {
+    class CityRepository{
+
+    }
+    class CinemaRepository{
+
+    }
+    class SessionRepository{
+
+    }
+    class MovieRepository{
+
+    }
 }
 
-' Relations entre les classes
+' Relations entre les classes dans le model
 
 City "1" -- "1..*" Cinema
 Cinema "1" -- "1..*" Session
 Session "0..*" -- "1" Movie
+
+Application ..> CityService
+Application ..> CinemaService
+Application ..> SessionService
+Application ..> MovieService
+
+CityService ..> CityRepository : utilise
+CinemaService ..> CinemaRepository : utilise
+SessionService ..> SessionRepository : utilise
+MovieService ..> MovieRepository : utilise
+
+CityRepository ..> City : retourne / utilise
+CinemaRepository ..> Cinema : retourne / utilise
+SessionRepository ..> Session : retourne / utilise
+MovieRepository ..> Movie : retourne / utilise
 
 
 @enduml

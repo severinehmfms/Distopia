@@ -29,6 +29,14 @@
         </div>
 
         <div class="mb-3">
+            <label for="address" class="form-label">
+                Adresse
+            </label>
+            <input type="text" class="form-control" th:field="*{address}" th:errorclass="is-invalid">
+            <div class="invalid-feedback" th:errors="*{address}"></div>
+        </div>
+
+        <div class="mb-3">
             <label for="city" class="form-label">
                 Ville
             </label>

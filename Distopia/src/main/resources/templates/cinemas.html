@@ -81,6 +81,16 @@
                         </td>
 
                         <td>
+                            <form th:action="@{/sessions}" method="post">
+                                <input type="hidden" name="idCinema" th:value="${cinema.id}">
+                                <input type="hidden" name="page" th:value="${listCinemas.number}">
+                                <input type="hidden" name="keyword" th:value="${keyword}">
+                                <input type="hidden" name="cityChoice" th:value="${cityChoice}">
+                                <button type="submit" class="btn btn-primary"> Voir les séances </button>
+                            </form>
+                        </td>
+
+                        <td>
                             <form th:action="@{/session}" method="post">
                                 <input type="hidden" name="id" th:value="${cinema.id}">
                                 <input type="hidden" name="page" th:value="${listCinemas.number}">

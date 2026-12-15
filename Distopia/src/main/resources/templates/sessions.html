@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}" >
+
+<head>
+    <title>Les cinémas</title>
+</head>
+<body>
+<main layout:fragment="content">
+
+    <div class="container mt-4">
+        <div class="card border-primary">
+
+            <div class="card-header bg-primary texte-white">
+                Liste des sessions
+            </div>
+
+            <div class="card-body">
+
+                <table class="table table-striped table-hover">
+                    <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Heure de début</th>
+                        <th>Film id</th>
+                        <th>Cinéma id</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="seance : ${listSessions}">
+                        <td th:text="${seance.date}"></td>
+                        <td th:text="${seance.startTime}"></td>
+                        <td th:if="${seance.movie != null}"  th:text="${seance.movie.name}"></td>
+                        <td th:unless="${seance.movie != null}">Non renseigné!</td>
+                        <td th:if="${seance.cinema != null}"  th:text="${seance.cinema.name}"></td>
+                        <td th:unless="${seance.cinema != null}">Non renseigné!</td>
+                    </tr>
+                    </tbody>
+                </table>
+
+                <a th:href="@{/index(page=${page}, keyword=${keyword},cityChoice=${cityChoice})}">
+                    Retour à la page précédente
+                </a>
+
+            </div>
+
+        </div>
+    </div>
+
+</main>
+
+</body>
+</html>

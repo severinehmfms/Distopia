@@ -8,9 +8,11 @@ import fr.fms.Distopia.services.CinemaService;
 import fr.fms.Distopia.services.MovieService;
 import fr.fms.Distopia.services.SessionService;
 import jakarta.validation.Valid;
+import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -56,7 +58,6 @@ public class SessionController {
             //On envoie au template le cinéma sélectionné
             model.addAttribute("cinemaselect", cinema);
         }
-
 
         //On va récupérer la liste des films pour la liste déroulante
         List<Movie> movies = movieService.getAllMovies();
@@ -127,6 +128,31 @@ public class SessionController {
 
         //On redirige sur la page index
         return "redirect:/index";
+    }
+
+    @PostMapping("/sessions")
+    public String sessions(Model model,
+                        @RequestParam(name="page", defaultValue="0")int page,
+                        @RequestParam(name="keyword", defaultValue="")String keyword,
+                        @RequestParam(name="cityChoice", defaultValue="0")int cityChoice,
+
+                        @RequestParam(name="idCinema", required=false, defaultValue="0")Long idCinema,
+                        @RequestParam(name="idMovie", required=false, defaultValue="0")Long idMovie
+    ){
+
+        //On va récupérer la liste des séances associées à l'id du cinéma, et/ou l'id du film
+        List<Session> sessions = sessionService.getSessionsByCinemaAndMovie(idCinema, idMovie);
+        //Page<Session> seances = sessionService.searchSessions(idCinema, idMovie);
+
+        //On envoie au template la liste des cinémas
+        model.addAttribute("listSessions", sessions);
+
+        //On envoie au template les informations de recherche pour retourner sur la bonne page tout le temps
+        model.addAttribute("page", page);
+        model.addAttribute("keyword", keyword);
+        model.addAttribute("cityChoice", cityChoice);
+
+        return "sessions"; //On renvoit sur le template sessions.html
     }
 
 

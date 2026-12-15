@@ -10,7 +10,7 @@ import java.util.List;
 public interface CinemaRepository extends JpaRepository<Cinema, Long> {
 
     //On définit la fonction de récupération d'un cinéma par son id
-    public Cinema findById(double id);
+    public Cinema findById(long id);
 
     //On récupère la liste de tous les cinémas, sans pagination
     public List<Cinema> findAll();

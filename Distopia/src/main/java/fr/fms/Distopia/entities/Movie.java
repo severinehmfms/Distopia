@@ -1,10 +1,9 @@
 package fr.fms.Distopia.entities;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
 import lombok.*;
+
+import java.util.Collection;
 
 @Entity
 @AllArgsConstructor
@@ -18,4 +17,11 @@ public class Movie {
     private Long id;
 
     private String name;
+
+    //Ces lignes pour dire que si on supprime un film, les séances liées à ce cinéma NE SERONT PAS supprimées
+    @ToString.Exclude
+    @OneToMany(
+            mappedBy = "movie"
+    )
+    private Collection<Session> listSessions;
 }

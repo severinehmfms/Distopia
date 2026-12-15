@@ -38,14 +38,11 @@ public class SessionService {
      * @return
      */
     public List<Session> getSessionsByCinemaAndMovie(Long idCinema, Long idMovie) {
-        System.out.println("On récupère les sessions pour le cinéma n° "+idCinema+ " et le film n° "+idMovie);
         if (idCinema == 0 && idMovie == 0){
             return sessionRepository.findAll();
         }else if (idCinema == 0){
             return sessionRepository.findAllByMovie_Id(idMovie);
         }else if (idMovie == 0){
-            System.out.println("On récupère les sessions pour le cinéma n° "+idCinema);
-
             return sessionRepository.findAllByCinema_Id(idCinema);
         }else {
             return sessionRepository.findAllByCinema_IdAndMovie_Id(idCinema, idMovie);

@@ -10,68 +10,77 @@
 
 <main layout:fragment="content">
 
-    <form th:action="@{/saveSession}"
-          th:object="${session}"
-          method="post">
+    <div class="container mt-4">
+        <div class="card border-light">
+            <div class="card-header bg-light texte-white">
+                Ajout d'une séance
+            </div>
+            <div class="card-body">
+                <form th:action="@{/saveSession}"
+                      th:object="${session}"
+                      method="post">
 
-        <input type="hidden" name="retour" th:value="${retour}">
+                    <input type="hidden" name="retour" th:value="${retour}">
 
-        <input type="hidden" name="pageMovies" th:if="${pageMovies != null}" th:value="${pageMovies}">
-        <input type="hidden" name="cinemaChoice" th:if="${cityChoice != null}" th:value="${cinemaChoice}">
+                    <input type="hidden" name="pageMovies" th:if="${pageMovies != null}" th:value="${pageMovies}">
+                    <input type="hidden" name="cinemaChoice" th:if="${cityChoice != null}" th:value="${cinemaChoice}">
 
-        <input type="hidden" name="page" th:if="${page != null}" th:value="${page}">
-        <input type="hidden" name="keyword" th:if="${keyword != null}" th:value="${keyword}">
-        <input type="hidden" name="cityChoice" th:if="${cityChoice != null}" th:value="${cityChoice}">
+                    <input type="hidden" name="page" th:if="${page != null}" th:value="${page}">
+                    <input type="hidden" name="keyword" th:if="${keyword != null}" th:value="${keyword}">
+                    <input type="hidden" name="cityChoice" th:if="${cityChoice != null}" th:value="${cityChoice}">
 
-        <div class="mb-3">
-            <label for="cinema" class="form-label">Cinéma</label>
-            <select th:field="*{cinema}" class="form-select" th:errorclass="is-invalid">
-                <option value="">-- Choisir un cinéma --</option>
+                    <div class="mb-3">
+                        <label for="cinema" class="form-label">Cinéma</label>
+                        <select th:field="*{cinema}" class="form-select" th:errorclass="is-invalid">
+                            <option value="">-- Choisir un cinéma --</option>
 
-                <option th:each="cinema : ${listCinemas}"
-                        th:value="${cinema.id}"
-                        th:text="${cinema.name}" >
-                </option>
-            </select>
-            <div class="invalid-feedback" th:errors="*{cinema}"></div>
+                            <option th:each="cinema : ${listCinemas}"
+                                    th:value="${cinema.id}"
+                                    th:text="${cinema.name}" >
+                            </option>
+                        </select>
+                        <div class="invalid-feedback" th:errors="*{cinema}"></div>
+                    </div>
+
+
+                    <div class="mb-3">
+                        <label for="date" class="form-label">
+                            Date au format dd/MM/yyyy
+                        </label>
+                        <input type="text" class="form-control" th:field="*{date}" th:errorclass="is-invalid">
+                        <div class="invalid-feedback" th:errors="*{date}"></div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="startTime" class="form-label">
+                            Heure de la séance au format HH:mm
+                        </label>
+                        <input type="text" class="form-control" th:field="*{startTime}" th:errorclass="is-invalid">
+                        <div class="invalid-feedback" th:errors="*{startTime}"></div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="movie" class="form-label">
+                            Film
+                        </label>
+                        <select th:field="*{movie}" class="form-select" th:errorclass="is-invalid">
+                            <option value="">-- Choisir un film --</option>
+
+                            <option th:each="movie : ${listMovies}"
+                                    th:value="${movie.id}"
+                                    th:text="${movie.name}">
+                            </option>
+                        </select>
+                        <div class="invalid-feedback" th:errors="*{movie}"></div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">
+                        Enregistrer
+                    </button>
+                </form>
+            </div>
         </div>
-
-
-        <div class="mb-3">
-            <label for="date" class="form-label">
-                Date au format dd/MM/yyyy
-            </label>
-            <input type="text" class="form-control" th:field="*{date}" th:errorclass="is-invalid">
-            <div class="invalid-feedback" th:errors="*{date}"></div>
-        </div>
-
-        <div class="mb-3">
-            <label for="startTime" class="form-label">
-                Heure de la séance au format HH:mm
-            </label>
-            <input type="text" class="form-control" th:field="*{startTime}" th:errorclass="is-invalid">
-            <div class="invalid-feedback" th:errors="*{startTime}"></div>
-        </div>
-
-        <div class="mb-3">
-            <label for="movie" class="form-label">
-                Film
-            </label>
-            <select th:field="*{movie}" class="form-select" th:errorclass="is-invalid">
-                <option value="">-- Choisir un film --</option>
-
-                <option th:each="movie : ${listMovies}"
-                        th:value="${movie.id}"
-                        th:text="${movie.name}">
-                </option>
-            </select>
-            <div class="invalid-feedback" th:errors="*{movie}"></div>
-        </div>
-
-        <button type="submit" class="btn btn-primary">
-            Enregistrer
-        </button>
-    </form>
+    </div>
 
 
 </main>

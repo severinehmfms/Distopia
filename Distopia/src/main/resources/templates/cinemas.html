@@ -50,6 +50,11 @@
                     <div class="col-md-4 mb-4" th:each="cinema : ${listCinemas}">
 
                         <div class="card h-100">
+
+                            <div class="card-header bg-dark text-white">
+                                <h5 class="mb-0" th:text="${cinema.name}"></h5>
+                            </div>
+
                             <div class="card-body">
 
                                 <div class="d-flex flex-wrap gap-2">
@@ -70,7 +75,6 @@
                                     </form>
                                 </div>
 
-                                <h5 class="card-title" th:text="${cinema.name}"></h5>
                                 <span class="card-text" th:text="${cinema.address}"></span>
                                 <span th:if="${cinema.city != null}"  th:text="${cinema.city.name}"></span>
                                 <span th:unless="${cinema.city != null}">Ville non renseignée !</span>

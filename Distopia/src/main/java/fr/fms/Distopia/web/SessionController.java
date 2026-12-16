@@ -157,7 +157,7 @@ public class SessionController {
                         @RequestParam(name="idMovie", required=false, defaultValue="0")Long idMovie
     ){
 
-        //On va récupérer la liste des séances associées à l'id du cinéma, et/ou l'id du film
+       //On va récupérer la liste des séances associées à l'id du cinéma, et/ou l'id du film
         List<Session> sessions = sessionService.getSessionsByCinemaAndMovie(idCinema, idMovie);
         //Page<Session> seances = sessionService.searchSessions(idCinema, idMovie);
 

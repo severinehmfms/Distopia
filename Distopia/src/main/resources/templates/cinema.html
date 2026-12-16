@@ -10,53 +10,62 @@
 
 <main layout:fragment="content">
 
-    <form th:action="@{/save}"
-          th:object="${cinema}"
-          method="post">
+    <div class="container mt-4">
+        <div class="card border-light">
+            <div class="card-header bg-light texte-white">
+                Ajout d'un cinéma
+            </div>
+            <div class="card-body">
 
-        <input type="hidden" name="id" th:value="${cinema.id}">
+                <form th:action="@{/save}"
+                      th:object="${cinema}"
+                      method="post">
 
-        <input type="hidden" name="page" th:value="${page}">
-        <input type="hidden" name="keyword" th:value="${keyword}">
-        <input type="hidden" name="cityChoice" th:value="${cityChoice}">
+                    <input type="hidden" name="id" th:value="${cinema.id}">
 
-        <div class="mb-3">
-            <label for="name" class="form-label">
-                Nom
-            </label>
-            <input type="text" class="form-control" th:field="*{name}" th:errorclass="is-invalid">
-            <div class="invalid-feedback" th:errors="*{name}"></div>
+                    <input type="hidden" name="page" th:value="${page}">
+                    <input type="hidden" name="keyword" th:value="${keyword}">
+                    <input type="hidden" name="cityChoice" th:value="${cityChoice}">
+
+                    <div class="mb-3">
+                        <label for="name" class="form-label">
+                            Nom
+                        </label>
+                        <input type="text" class="form-control" th:field="*{name}" th:errorclass="is-invalid">
+                        <div class="invalid-feedback" th:errors="*{name}"></div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="address" class="form-label">
+                            Adresse
+                        </label>
+                        <input type="text" class="form-control" th:field="*{address}" th:errorclass="is-invalid">
+                        <div class="invalid-feedback" th:errors="*{address}"></div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="city" class="form-label">
+                            Ville
+                        </label>
+                        <select th:field="*{city}" class="form-select" th:errorclass="is-invalid">
+                            <option value="">-- Choisir une ville --</option>
+
+                            <option th:each="city : ${listCities}"
+                                    th:value="${city.id}"
+                                    th:text="${city.name}">
+                            </option>
+                        </select>
+                        <div class="invalid-feedback" th:errors="*{city}"></div>
+
+                    </div>
+
+                    <button type="submit" class="btn btn-light">
+                        Enregistrer
+                    </button>
+                </form>
+            </div>
         </div>
-
-        <div class="mb-3">
-            <label for="address" class="form-label">
-                Adresse
-            </label>
-            <input type="text" class="form-control" th:field="*{address}" th:errorclass="is-invalid">
-            <div class="invalid-feedback" th:errors="*{address}"></div>
-        </div>
-
-        <div class="mb-3">
-            <label for="city" class="form-label">
-                Ville
-            </label>
-            <select th:field="*{city}" class="form-select" th:errorclass="is-invalid">
-                <option value="">-- Choisir une ville --</option>
-
-                <option th:each="city : ${listCities}"
-                        th:value="${city.id}"
-                        th:text="${city.name}">
-                </option>
-            </select>
-            <div class="invalid-feedback" th:errors="*{city}"></div>
-
-        </div>
-
-        <button type="submit" class="btn btn-primary">
-            Enregistrer
-        </button>
-    </form>
-
+    </div>
 
 </main>
 

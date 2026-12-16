@@ -64,7 +64,7 @@
                             th:classappend="${i == listCities.number} ? 'active' : ''" >
 
                             <a class="page-link"
-                               th:href="@{/index(pageCities=${i})}"
+                               th:href="@{/cities(pageCities=${i})}"
                                th:text="${i + 1}">
                             </a>
 

@@ -38,7 +38,6 @@ public class CinemaController {
         return "cinemas";
     }*/
 
-
     @GetMapping("/index")
     public String index(Model model,
                         @RequestParam(name="page", defaultValue="0")int page,
@@ -49,7 +48,6 @@ public class CinemaController {
         //On va récupérer la liste des catégories pour le choix de la catégorie
         List<City> cities = cityService.getAllCities();
 
-        //Page<Cinema> cinemas = cinemaService.getCinemasByPage(page, 6);
         //On récupère la liste des cinémas qui correspondent aux critères de recherche
         Page<Cinema> cinemas = cinemaService.searchCinemas(keyword, page, 6, cityChoice);
 
@@ -64,7 +62,6 @@ public class CinemaController {
         model.addAttribute("cityChoice", cityChoice);
         return "cinemas"; //On renvoit sur le template cinemas.html
     }
-
 
     @PostMapping("/delete")
     public String deleteCinema(
@@ -136,7 +133,6 @@ public class CinemaController {
                                 RedirectAttributes redirectAttributes
     ){
         Cinema cinema;
-        String error = "";
         //On récupère le cinéma par son id
         Optional<Cinema> cinemaOptional = cinemaService.getCinemaById(id);
         if (cinemaOptional.isPresent()){
@@ -168,7 +164,6 @@ public class CinemaController {
                               RedirectAttributes redirectAttributes,
                               Model model //On remet le modèle pour en cas d'erreur pouvoir renvoyer des informations...
     ){
-
         //On vérifie si pas d'erreur dans le formulaire
         if (bindingResult.hasErrors()){
             //ATTENTION Il faut renvoyer aussi la liste des villes quand il y a une erreur sinon on perd la liste déroulante...
@@ -200,7 +195,4 @@ public class CinemaController {
         //On redirige sur la page index
         return "redirect:/index";
     }
-
-
-
 }

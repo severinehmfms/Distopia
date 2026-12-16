@@ -36,7 +36,7 @@ public class CityController {
     ){
 
         //On va récupérer la liste des catégories pour le choix de la catégorie
-        Page<City> cities = cityService.getCitiesByPage(pageCities, 10);
+        Page<City> cities = cityService.getCitiesByPage(pageCities, 5);
 
         //On envoie au template la liste des cinémas
         model.addAttribute("listCities", cities);

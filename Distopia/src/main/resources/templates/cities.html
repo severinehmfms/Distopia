@@ -19,7 +19,7 @@
             <div class="alert alert-danger" role="alert" th:if="${error}" th:text="${error}"></div>
 
             <div class="card-body">
-                <a class="nav-link text-primary" th:href="@{/city}"> Ajouter une ville </a>
+                <a class="btn btn-light" th:href="@{/city}"> Ajouter une ville </a>
                 <br/>
 
                 <div class="container mt-4">
@@ -37,17 +37,17 @@
                                         <td th:text="${city.id}"></td>
                                         <td th:text="${city.name}"></td>
                                         <td>
-                                            <form th:action="@{/deleteCity}" method="post" onsubmit="return confirm('Êtes‑vous sûr de vouloir supprimer cette ville ?');">
-                                                <input type="hidden" name="id" th:value="${city.id}">
-                                                <input type="hidden" name="pageCities" th:value="${listCities.number}">
-                                                <button type="submit" class="btn btn-danger"> X </button>
-                                            </form>
-                                        </td>
-                                        <td>
                                             <form th:action="@{/city}" method="post">
                                                 <input type="hidden" name="id" th:value="${city.id}">
                                                 <input type="hidden" name="pageCities" th:value="${listCities.number}">
                                                 <button type="submit" class="btn btn-light"> Modifier </button>
+                                            </form>
+                                        </td>
+                                        <td>
+                                            <form th:action="@{/deleteCity}" method="post" onsubmit="return confirm('Êtes‑vous sûr de vouloir supprimer cette ville ?');">
+                                                <input type="hidden" name="id" th:value="${city.id}">
+                                                <input type="hidden" name="pageCities" th:value="${listCities.number}">
+                                                <button type="submit" class="btn btn-danger"> X </button>
                                             </form>
                                         </td>
                                     </tr>

@@ -14,7 +14,9 @@
             <div class="card-header bg-primary text-white">
                 Liste des villes
             </div>
-            <div th:if="${sauvegarde}" th:text="${sauvegarde}"></div>
+
+            <div class="alert alert-success" role="alert" th:if="${message}" th:text="${message}"></div>
+            <div class="alert alert-danger" role="alert" th:if="${error}" th:text="${error}"></div>
 
             <div class="card-body">
                 <a class="nav-link text-primary" th:href="@{/city}"> Ajouter une ville </a>

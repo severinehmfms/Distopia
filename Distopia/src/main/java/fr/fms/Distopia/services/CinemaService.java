@@ -30,6 +30,30 @@ public class CinemaService {
     }
 
     /**
+     * Fonction qui va retourner les cinémas appartenant à une ville
+     * @param idCity
+     * @return
+     */
+    public List<Cinema> getCinemasByCity(Long idCity) {
+        return cinemaRepository.findByCity_Id(idCity);
+    }
+
+    /**
+     * Fonction qui teste si au moins un cinéma est relié à la ville
+     * @param idCity
+     * @return
+     */
+    public boolean isExistCinemasByCity(Long idCity){
+        List<Cinema> lstResults = getCinemasByCity(idCity);
+        if (lstResults.isEmpty()){
+            return false;
+        }else{
+            return true;
+        }
+    }
+
+
+    /**
      * Fonction qui va retourner la liste de tous les cinémas
      * @return List<Cinema>
      */

@@ -2,6 +2,8 @@ package fr.fms.Distopia.web;
 
 import fr.fms.Distopia.entities.Cinema;
 import fr.fms.Distopia.entities.City;
+import fr.fms.Distopia.exceptions.CinemaExistsIntoCityException;
+import fr.fms.Distopia.services.CinemaService;
 import fr.fms.Distopia.services.CityService;
 import jakarta.validation.Valid;
 import org.springframework.data.domain.Page;
@@ -20,10 +22,12 @@ import java.util.Optional;
 @Controller
 public class CityController {
     private final CityService cityService;
+    private final CinemaService cinemaService;
 
     //Injection des dépendances
-    public CityController(CityService cityService) {
+    public CityController(CityService cityService, CinemaService cinemaService) {
         this.cityService = cityService;
+        this.cinemaService = cinemaService;
     }
 
     @GetMapping("/cities")
@@ -47,8 +51,20 @@ public class CityController {
             RedirectAttributes redirectAttributes
     ){
 
-        //On supprime la ville
-        cityService.deleteCity(id);
+        try {
+            //On va vérifier si un cinéma appartient à cette ville , si oui on ne peut pas supprimer
+            if (cinemaService.isExistCinemasByCity(id)){
+                throw new CinemaExistsIntoCityException();
+            }else{
+                //Aucun cinéma relié à la ville, on peut la supprimer
+                cityService.deleteCity(id);
+            }
+
+        }catch(CinemaExistsIntoCityException e) {
+            //e.printStackTrace();
+            //On renvoie le message d'erreur de l'exception au template
+            redirectAttributes.addFlashAttribute("error",e.getMessage());
+        }
 
         //On renvoie les informations de la page pour retourner sur la bonne page
         redirectAttributes.addAttribute("pageCities",pageCities);
@@ -133,7 +149,7 @@ public class CityController {
         //On renvoie les informations pour la page
         redirectAttributes.addAttribute("pageCities",pageCities);
 
-        redirectAttributes.addFlashAttribute("message","Sauvegarde effectuée avec succès. " + city.getName());
+        redirectAttributes.addFlashAttribute("message","Sauvegarde effectuée avec succès : " + city.getName());
 
         //On redirige sur la page des villes
         return "redirect:/cities";

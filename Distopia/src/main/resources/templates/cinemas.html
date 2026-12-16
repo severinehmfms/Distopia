@@ -18,16 +18,15 @@
             <div class="alert alert-danger" role="alert" th:if="${error}" th:text="${error}"></div>
 
             <div class="card-body">
-                <a class="nav-link text-secondary" th:href="@{/cinema}"> Ajouter un cinéma </a>
-                <br/>
+<!--                <a class="nav-link text-secondary" th:href="@{/cinema}"> Ajouter un cinéma </a>-->
 
-                <form th:action="@{/index}" method="get" onchange="this.form.submit()">
+                <form th:action="@{/index}" method="get">
                     <div class="input-group mb-3">
                         <input id="keyword"
                                type="text"
                                name="keyword"
                                class="form-control"
-                               th:value="${keyword}">
+                               th:value="${keyword}" onchange="this.form.submit()">
 
                         <select name="cityChoice" class="form-select" onchange="this.form.submit()">
                             <option value="">-- Choisir une ville --</option>
@@ -44,7 +43,7 @@
                         </button>
                     </div>
                 </form>
-
+                <br/>
                 <div class="row">
                     <div class="col-md-4 mb-4" th:each="cinema : ${listCinemas}">
 

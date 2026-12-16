@@ -1,6 +1,7 @@
 package fr.fms.Distopia.entities;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.NotBlank;
 import lombok.*;
 
 import javax.management.ConstructorParameters;
@@ -19,6 +20,7 @@ public class City {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @NotBlank(message = "Le nom est obligatoire")
     private String name;
 
     @ToString.Exclude

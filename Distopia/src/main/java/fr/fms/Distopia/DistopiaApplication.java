@@ -7,9 +7,14 @@ import fr.fms.Distopia.dao.SessionRepository;
 import fr.fms.Distopia.entities.Cinema;
 import fr.fms.Distopia.entities.City;
 import fr.fms.Distopia.entities.Movie;
+import fr.fms.Distopia.entities.Session;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
+
+import java.time.LocalDate;
+import java.time.LocalTime;
+import java.util.List;
 
 @SpringBootApplication
 public class DistopiaApplication  implements CommandLineRunner {
@@ -87,8 +92,16 @@ public class DistopiaApplication  implements CommandLineRunner {
 		cinemaRepository.save(new Cinema(null, "Cinéma époustouflant", "", paris));
 		*/
 
-
-
+		/*Cinema cinema = cinemaRepository.findById(10);
+        List<Movie> lstMovies = movieRepository.findAllByOrderByNameAsc();
+		for (Movie movie : lstMovies) {
+			Session session = new Session();
+			session.setDate(LocalDate.now());
+			session.setStartTime(LocalTime.now());
+			session.setMovie(movie);
+			session.setCinema(cinema);
+			sessionRepository.save(session);
+		}*/
 
 	}
 }

@@ -86,13 +86,15 @@
                                         <button type="submit" class="btn btn-light"> Voir les films </button>
                                     </form>
 
-<!--                                    <form th:if="${cinema != null}" th:action="@{/session}" method="post">-->
-<!--                                        <input type="hidden" name="id" th:value="${cinema.id}">-->
-<!--                                        <input type="hidden" name="page" th:value="${listCinemas.number}">-->
-<!--                                        <input type="hidden" name="keyword" th:value="${keyword}">-->
-<!--                                        <input type="hidden" name="cityChoice" th:value="${cityChoice}">-->
-<!--                                        <button type="submit" class="btn btn-light"> Ajouter des séances </button>-->
-<!--                                    </form>-->
+                                    <form th:if="${cinema != null}" th:action="@{/session}" method="post">
+                                        <input type="hidden" name="idCinema" th:value="${cinema.id}">
+                                        <input type="hidden" name="retour" th:value="index">
+
+                                        <input type="hidden" name="page" th:value="${listCinemas.number}">
+                                        <input type="hidden" name="keyword" th:value="${keyword}">
+                                        <input type="hidden" name="cityChoice" th:value="${cityChoice}">
+                                        <button type="submit" class="btn btn-light"> Ajouter une séance </button>
+                                    </form>
 
                                 </div>
 

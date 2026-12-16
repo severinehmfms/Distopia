@@ -14,14 +14,14 @@
           th:object="${session}"
           method="post">
 
-        <input type="hidden" name="pageMovies" th:value="${pageMovies}">
+        <input type="hidden" name="retour" th:value="${retour}">
 
-<!--        <input type="hidden" name="page" th:value="${page}">-->
-<!--        <input type="hidden" name="keyword" th:value="${keyword}">-->
-<!--        <input type="hidden" name="cityChoice" th:value="${cityChoice}">-->
+        <input type="hidden" name="pageMovies" th:if="${pageMovies != null}" th:value="${pageMovies}">
+        <input type="hidden" name="cinemaChoice" th:if="${cityChoice != null}" th:value="${cinemaChoice}">
 
-<!--        <input type="hidden" name="idCinema" th:value="${cinemaselect.id}">-->
-<!--        <input type="hidden" name="idMovie" th:value="${movieselect.id}">-->
+        <input type="hidden" name="page" th:if="${page != null}" th:value="${page}">
+        <input type="hidden" name="keyword" th:if="${keyword != null}" th:value="${keyword}">
+        <input type="hidden" name="cityChoice" th:if="${cityChoice != null}" th:value="${cityChoice}">
 
         <div class="mb-3">
             <label for="cinema" class="form-label">Cinéma</label>

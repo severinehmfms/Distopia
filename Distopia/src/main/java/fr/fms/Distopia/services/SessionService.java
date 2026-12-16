@@ -38,7 +38,6 @@ public class SessionService {
      * @return
      */
     public List<Session> getSessionsByCinemaAndMovie(Long idCinema, Long idMovie) {
-        System.out.println("Valeur id cinéma " + idCinema + " - Valeur id movie : " + idMovie);
         if (idCinema == 0 && idMovie == 0){
             return sessionRepository.findAll();
         }else if (idCinema == 0){

@@ -57,12 +57,15 @@
                                             <input type="hidden" name="idCinema" th:value="${cinemaChoice}">
                                             <input type="hidden" name="idMovie" th:value="${movie.id}">
                                             <input type="hidden" name="pageMovies" th:value="${pageMovies}">
+                                            <input type="hidden" name="cinemaChoice" th:value="${cinemaChoice}">
+                                            <input type="hidden" name="retour" th:value="movies">
                                             <button type="submit" class="btn btn-light"> Ajouter une séance pour ce cinéma et ce film</button>
                                         </form>
                                     </td>
                                     <td>
                                         <form th:action="@{/sessions}" method="post">
                                             <input type="hidden" name="idCinema" th:value="${cinemaChoice}">
+
                                             <input type="hidden" name="idMovie" th:value="${movie.id}">
                                             <input type="hidden" name="pageMovies" th:value="${pageMovies}">
                                             <button type="submit" class="btn btn-light"> Voir les séances pour ce film </button>

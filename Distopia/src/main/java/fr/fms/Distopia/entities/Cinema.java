@@ -30,7 +30,6 @@ public class Cinema {
     private City city;      //plusieurs cinémas sont liés à une seule ville
 
     //Ces lignes pour dire que si on supprime un cinéma, les séances liées à ce cinéma seront également supprimées
-    //Enfin normalement lol. TODO A tester à la fin.
     @ToString.Exclude
     @OneToMany(
             mappedBy = "cinema",

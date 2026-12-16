@@ -21,7 +21,7 @@
                 <a class="nav-link text-secondary" th:href="@{/cinema}"> Ajouter un cinéma </a>
                 <br/>
 
-                <form th:action="@{/index}" method="get">
+                <form th:action="@{/index}" method="get" onchange="this.form.submit()">
                     <div class="input-group mb-3">
                         <input id="keyword"
                                type="text"
@@ -29,7 +29,7 @@
                                class="form-control"
                                th:value="${keyword}">
 
-                        <select name="cityChoice" class="form-select">
+                        <select name="cityChoice" class="form-select" onchange="this.form.submit()">
                             <option value="">-- Choisir une ville --</option>
                             <option th:each="city : ${listCities}"
                                     th:value="${city.id}"
@@ -51,7 +51,7 @@
                         <div class="card h-100">
 
                             <div class="card-header bg-secondary text-white">
-                                <h5 class="mb-0" th:text="${cinema.name}"></h5>
+                                <h5 class="mb-0" th:text="${cinema.id + ' - ' + cinema.name}"></h5>
                             </div>
 
                             <div class="card-body">
@@ -78,21 +78,22 @@
                                 <span th:unless="${cinema.city != null}">Ville non renseignée !</span>
 
                                 <div class="d-flex flex-wrap gap-2">
-                                    <form th:action="@{/sessions}" method="post">
-                                        <input type="hidden" name="idCinema" th:value="${cinema.id}">
+                                    <form th:if="${cinema != null}" th:action="@{/movies}" method="post">
+                                        <input type="hidden" name="cinemaChoice" th:value="${cinema.id}">
                                         <input type="hidden" name="page" th:value="${listCinemas.number}">
                                         <input type="hidden" name="keyword" th:value="${keyword}">
                                         <input type="hidden" name="cityChoice" th:value="${cityChoice}">
-                                        <button type="submit" class="btn btn-light"> Voir les séances </button>
+                                        <button type="submit" class="btn btn-light"> Voir les films </button>
                                     </form>
 
-                                    <form th:action="@{/session}" method="post">
-                                        <input type="hidden" name="id" th:value="${cinema.id}">
-                                        <input type="hidden" name="page" th:value="${listCinemas.number}">
-                                        <input type="hidden" name="keyword" th:value="${keyword}">
-                                        <input type="hidden" name="cityChoice" th:value="${cityChoice}">
-                                        <button type="submit" class="btn btn-light"> Ajouter des séances </button>
-                                    </form>
+<!--                                    <form th:if="${cinema != null}" th:action="@{/session}" method="post">-->
+<!--                                        <input type="hidden" name="id" th:value="${cinema.id}">-->
+<!--                                        <input type="hidden" name="page" th:value="${listCinemas.number}">-->
+<!--                                        <input type="hidden" name="keyword" th:value="${keyword}">-->
+<!--                                        <input type="hidden" name="cityChoice" th:value="${cityChoice}">-->
+<!--                                        <button type="submit" class="btn btn-light"> Ajouter des séances </button>-->
+<!--                                    </form>-->
+
                                 </div>
 
                             </div>

@@ -62,7 +62,6 @@ public class CinemaController {
         //On envoie au template la liste des villes et la ville choisie du formulaire de recherche
         model.addAttribute("listCities", cities);
         model.addAttribute("cityChoice", cityChoice);
-
         return "cinemas"; //On renvoit sur le template cinemas.html
     }
 
@@ -195,6 +194,8 @@ public class CinemaController {
         redirectAttributes.addAttribute("page",page);
         redirectAttributes.addAttribute("keyword", keyword);
         redirectAttributes.addAttribute("cityChoice", cityChoice);
+
+        redirectAttributes.addFlashAttribute("message","Sauvegarde effectuée avec succès. " + cinema.getName());
 
         //On redirige sur la page index
         return "redirect:/index";

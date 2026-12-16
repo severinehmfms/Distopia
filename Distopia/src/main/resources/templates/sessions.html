@@ -13,7 +13,7 @@
         <div class="card border-primary">
 
             <div class="card-header bg-primary texte-white">
-                Liste des sessions
+                Liste des séances
             </div>
 
             <div class="card-body">
@@ -23,8 +23,8 @@
                     <tr>
                         <th>Date</th>
                         <th>Heure de début</th>
-                        <th>Film id</th>
-                        <th>Cinéma id</th>
+                        <th>Film </th>
+                        <th>Cinéma </th>
                     </tr>
                     </thead>
                     <tbody>
@@ -33,15 +33,19 @@
                         <td th:text="${seance.startTime}"></td>
                         <td th:if="${seance.movie != null}"  th:text="${seance.movie.name}"></td>
                         <td th:unless="${seance.movie != null}">Non renseigné!</td>
-                        <td th:if="${seance.cinema != null}"  th:text="${seance.cinema.name}"></td>
+                        <td th:if="${seance.cinema != null}"  th:text="${seance.cinema.name} + ' - ' + ${seance.cinema.id} "></td>
                         <td th:unless="${seance.cinema != null}">Non renseigné!</td>
                     </tr>
                     </tbody>
                 </table>
 
-                <a th:href="@{/index(page=${page}, keyword=${keyword},cityChoice=${cityChoice})}">
-                    Retour à la page précédente
-                </a>
+<!--                <a th:href="@{/index(page=${page}, keyword=${keyword},cityChoice=${cityChoice})}">-->
+<!--                    Retour à la page précédente-->
+<!--                </a>-->
+
+<!--                <a th:href="@{/movies(pageMovies=${pageMovies})}">-->
+<!--                    Retour à la page précédente-->
+<!--                </a>-->
 
             </div>
 

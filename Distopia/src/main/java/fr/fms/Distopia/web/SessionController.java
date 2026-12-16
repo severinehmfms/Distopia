@@ -36,27 +36,41 @@ public class SessionController {
 
     @PostMapping("/session")
     public String addSession(Model model,
-                             @RequestParam(name="id", required=false) Long id,  //Id du cinéma envoyé par le lien
-                             @RequestParam(name="page", defaultValue="0")int page,
-                             @RequestParam(name="keyword", defaultValue="")String keyword,
-                             @RequestParam(name="cityChoice", defaultValue="0")int cityChoice,
+                             @RequestParam(name="idCinema", required=false) Long idCinema,  //Id du cinéma envoyé par le lien
+                             @RequestParam(name="idMovie", required=false) Long idMovie,  //Id du cinéma envoyé par le lien
+                             @RequestParam(name="pageMovies", defaultValue="0")int pageMovies,
+
+                             //@RequestParam(name="page", defaultValue="0")int page,
+                             //@RequestParam(name="keyword", defaultValue="")String keyword,
+                             //@RequestParam(name="cityChoice", defaultValue="0")int cityChoice,
                              RedirectAttributes redirectAttributes
     ){
         Cinema cinema;
+        Movie movie;
         String error = "";
 
         Session session = new Session();
 
         //On récupère le cinéma par son id si l'id est présent (si on ajoute une séance pour un cinéma donné de base)
-        Optional<Cinema> cinemaOptional = cinemaService.getCinemaById(id);
+        Optional<Cinema> cinemaOptional = cinemaService.getCinemaById(idCinema);
         if (cinemaOptional.isPresent()){
-            System.out.println("On va créer une séance pour le cinéma numéro " + id);
             cinema = cinemaOptional.get();
 
             session.setCinema(cinema);
 
             //On envoie au template le cinéma sélectionné
             model.addAttribute("cinemaselect", cinema);
+        }
+
+        //On récupère le film par son id si l'id est présent (si on ajoute une séance pour un film donné de base)
+        Optional<Movie> movieOptional = movieService.getMovieById(idMovie);
+        if (movieOptional.isPresent()){
+            movie = movieOptional.get();
+
+            session.setMovie(movie);
+
+            //On envoie au template le film sélectionné
+            model.addAttribute("movieSelect", movie);
         }
 
         //On va récupérer la liste des films pour la liste déroulante
@@ -75,9 +89,10 @@ public class SessionController {
         model.addAttribute("session", session);
 
         //On envoie les informations pour retourner sur la bonne page après
-        model.addAttribute("page", page);
-        model.addAttribute("cityChoice", cityChoice);
-        model.addAttribute("keyword", keyword);
+        model.addAttribute("pageMovies", pageMovies);
+        //model.addAttribute("page", page);
+        //model.addAttribute("cityChoice", cityChoice);
+        //model.addAttribute("keyword", keyword);
 
         return "session";
     }
@@ -132,9 +147,11 @@ public class SessionController {
 
     @PostMapping("/sessions")
     public String sessions(Model model,
-                        @RequestParam(name="page", defaultValue="0")int page,
-                        @RequestParam(name="keyword", defaultValue="")String keyword,
-                        @RequestParam(name="cityChoice", defaultValue="0")int cityChoice,
+                        //@RequestParam(name="page", defaultValue="0")int page,
+                        //@RequestParam(name="keyword", defaultValue="")String keyword,
+                        //@RequestParam(name="cityChoice", defaultValue="0")int cityChoice,
+
+                        @RequestParam(name="pageMovies", defaultValue="0")int pageMovies,
 
                         @RequestParam(name="idCinema", required=false, defaultValue="0")Long idCinema,
                         @RequestParam(name="idMovie", required=false, defaultValue="0")Long idMovie
@@ -148,9 +165,10 @@ public class SessionController {
         model.addAttribute("listSessions", sessions);
 
         //On envoie au template les informations de recherche pour retourner sur la bonne page tout le temps
-        model.addAttribute("page", page);
-        model.addAttribute("keyword", keyword);
-        model.addAttribute("cityChoice", cityChoice);
+        model.addAttribute("pageMovies", pageMovies);
+        //model.addAttribute("page", page);
+        //model.addAttribute("keyword", keyword);
+        //model.addAttribute("cityChoice", cityChoice);
 
         return "sessions"; //On renvoit sur le template sessions.html
     }

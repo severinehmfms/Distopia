@@ -10,6 +10,8 @@ import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RequestParam;
 
 import java.util.List;
@@ -25,7 +27,9 @@ public class MovieController {
         this.cinemaService = cinemaService;
     }
 
-    @GetMapping("/movies")
+    //@GetMapping("/movies")
+    @RequestMapping(value = "/movies",
+            method = {RequestMethod.GET, RequestMethod.POST})
     public String showMovies(Model model,
                              @RequestParam(name="pageMovies", defaultValue="0")int pageMovies,
                              @RequestParam(name="cinemaChoice", defaultValue="0")Long cinemaChoice

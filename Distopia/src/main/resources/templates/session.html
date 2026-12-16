@@ -14,16 +14,17 @@
           th:object="${session}"
           method="post">
 
-        <input type="hidden" name="page" th:value="${page}">
-        <input type="hidden" name="keyword" th:value="${keyword}">
-        <input type="hidden" name="cityChoice" th:value="${cityChoice}">
+        <input type="hidden" name="pageMovies" th:value="${pageMovies}">
 
-        <input type="hidden" name="cinemaId" th:value="${cinemaselect.id}">
+<!--        <input type="hidden" name="page" th:value="${page}">-->
+<!--        <input type="hidden" name="keyword" th:value="${keyword}">-->
+<!--        <input type="hidden" name="cityChoice" th:value="${cityChoice}">-->
+
+<!--        <input type="hidden" name="idCinema" th:value="${cinemaselect.id}">-->
+<!--        <input type="hidden" name="idMovie" th:value="${movieselect.id}">-->
 
         <div class="mb-3">
-            <label for="cinema" class="form-label">
-                Cinéma N°<p th:text="${cinemaselect.id}"></p>
-            </label>
+            <label for="cinema" class="form-label">Cinéma</label>
             <select th:field="*{cinema}" class="form-select" th:errorclass="is-invalid">
                 <option value="">-- Choisir un cinéma --</option>
 

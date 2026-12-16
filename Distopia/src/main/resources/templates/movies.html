@@ -22,7 +22,7 @@
 
                 <form th:action="@{/movies}" method="get">
                     <div class="input-group mb-3">
-                        <select name="cinemaChoice" class="form-select">
+                        <select name="cinemaChoice" class="form-select" onchange="this.form.submit()">
                             <option value="">-- Choisir un cinéma --</option>
                             <option th:each="cinema : ${listCinemas}"
                                     th:value="${cinema.id}"
@@ -52,6 +52,23 @@
                                 <tr th:each="movie : ${listMovies.content}">
                                     <td th:text="${movie.id}"></td>
                                     <td th:text="${movie.name}"></td>
+                                    <td>
+                                        <form th:if="${cinemaChoice != 0}" th:action="@{/session}" method="post">
+                                            <input type="hidden" name="idCinema" th:value="${cinemaChoice}">
+                                            <input type="hidden" name="idMovie" th:value="${movie.id}">
+                                            <input type="hidden" name="pageMovies" th:value="${pageMovies}">
+                                            <button type="submit" class="btn btn-light"> Ajouter une séance pour ce cinéma et ce film</button>
+                                        </form>
+                                    </td>
+                                    <td>
+                                        <form th:if="${cinemaChoice != 0}" th:action="@{/sessions}" method="post">
+                                            <input type="hidden" name="idCinema" th:value="${cinemaChoice}">
+                                            <input type="hidden" name="idMovie" th:value="${movie.id}">
+                                            <input type="hidden" name="pageMovies" th:value="${pageMovies}">
+                                            <button type="submit" class="btn btn-light"> Voir les séances pour ce cinéma et ce film </button>
+                                        </form>
+                                    </td>
+
                                 </tr>
                                 </tbody>
                             </table>

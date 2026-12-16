@@ -10,8 +10,8 @@
 <main layout:fragment="content">
 
     <div class="container mt-4">
-        <div class="card border-primary">
-            <div class="card-header bg-primary text-white">
+        <div class="card border-light">
+            <div class="card-header bg-light text-black">
                 Liste des villes
             </div>
 
@@ -47,7 +47,7 @@
                                             <form th:action="@{/city}" method="post">
                                                 <input type="hidden" name="id" th:value="${city.id}">
                                                 <input type="hidden" name="pageCities" th:value="${listCities.number}">
-                                                <button type="submit" class="btn btn-secondary"> Modifier </button>
+                                                <button type="submit" class="btn btn-light"> Modifier </button>
                                             </form>
                                         </td>
                                     </tr>

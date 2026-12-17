@@ -5,6 +5,14 @@ import lombok.*;
 
 import java.util.Collection;
 
+/**
+ * Représente un film avec son nom
+ *
+ * <p>Attributs :</p>
+ * <ul>
+ *     <li>{@link #name} — nom du film</li>
+ * </ul>
+ */
 @Entity
 @AllArgsConstructor
 @NoArgsConstructor

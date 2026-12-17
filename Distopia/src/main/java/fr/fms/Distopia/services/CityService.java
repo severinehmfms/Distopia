@@ -1,8 +1,6 @@
 package fr.fms.Distopia.services;
 
-import fr.fms.Distopia.dao.CinemaRepository;
 import fr.fms.Distopia.dao.CityRepository;
-import fr.fms.Distopia.entities.Cinema;
 import fr.fms.Distopia.entities.City;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
@@ -13,10 +11,17 @@ import org.springframework.stereotype.Service;
 import java.util.List;
 import java.util.Optional;
 
+/**
+ * Classe de services pour les villes
+ */
 @Service
 public class CityService {
     private final CityRepository cityRepository;
 
+    /**
+     * Constructeur avec injection des dépendances
+     * @param cityRepository
+     */
     public CityService(CityRepository cityRepository) {
         this.cityRepository = cityRepository;
     }
@@ -68,7 +73,6 @@ public class CityService {
     public void saveCity(City city) {
         cityRepository.save(city);
     }
-
 
 }
 

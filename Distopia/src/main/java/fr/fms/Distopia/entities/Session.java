@@ -8,6 +8,21 @@ import org.springframework.format.annotation.DateTimeFormat;
 import java.time.LocalDate;
 import java.time.LocalTime;
 
+/**
+ * Représente une séance avec sa date, son heure de début, le film et le cinéma concernés.
+ *
+ * <p>Une séance correspond obligatoirement à un film ET à un cinéma</p>
+ *
+ * <p>Si on supprime un cinéma, les séances le concernant sont automatiquement supprimées</p>
+ *
+ * <p>Attributs :</p>
+ * <ul>
+ *     <li>{@link #date} — Date de la séance</li>
+ *     <li>{@link #startTime} — Heure de début de la séance</li>
+ *     <li>{@link #movie} — Film qui sera diffusé pendant la séance</li>
+ *     <li>{@link #movie} — Cinéma où se déroule la séance</li>
+ * </ul>
+ */
 @Entity
 @AllArgsConstructor
 @NoArgsConstructor

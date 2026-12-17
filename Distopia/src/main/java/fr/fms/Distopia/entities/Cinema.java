@@ -8,6 +8,21 @@ import lombok.*;
 
 import java.util.Collection;
 
+/**
+ * Représente un cinéma avec son nom, son adresse et sa ville.
+ *
+ * <p>Un cinéma correspond obligatoirement à une ville</p>
+ *
+ * <p>On ne peut pas supprimer une ville qui contient au moins un cinéma</p>
+ *
+ * <p>Attributs :</p>
+ * <ul>
+ *     <li>{@link #name} — nom du cinéma</li>
+ *     <li>{@link #address} — adresse du cinéma</li>
+ *     <li>{@link #city} — ville ou est localisé le cinéma</li>
+ * </ul>
+ */
+
 @Entity
 @AllArgsConstructor
 @NoArgsConstructor

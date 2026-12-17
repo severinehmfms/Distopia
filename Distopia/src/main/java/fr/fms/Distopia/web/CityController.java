@@ -1,6 +1,5 @@
 package fr.fms.Distopia.web;
 
-import fr.fms.Distopia.entities.Cinema;
 import fr.fms.Distopia.entities.City;
 import fr.fms.Distopia.exceptions.CinemaExistsIntoCityException;
 import fr.fms.Distopia.services.CinemaService;
@@ -15,16 +14,21 @@ import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
-
-import java.util.List;
 import java.util.Optional;
 
+/**
+ * Classe controleur pour les villes
+ */
 @Controller
 public class CityController {
     private final CityService cityService;
     private final CinemaService cinemaService;
 
-    //Injection des dépendances
+    /**
+     * Constructeur avec injection des dépendances
+     * @param cityService
+     * @param cinemaService
+     */
     public CityController(CityService cityService, CinemaService cinemaService) {
         this.cityService = cityService;
         this.cinemaService = cinemaService;

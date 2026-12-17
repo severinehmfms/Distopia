@@ -16,12 +16,19 @@ import org.springframework.web.bind.annotation.RequestParam;
 
 import java.util.List;
 
+/**
+ * Classe controleur pour les films
+ */
 @Controller
 public class MovieController {
     private final MovieService movieService;
     private final CinemaService cinemaService;
 
-    //Injection des dépendances
+    /**
+     * Constructeur avec injection des dépendances
+     * @param movieService
+     * @param cinemaService
+     */
     public MovieController(MovieService movieService, CinemaService cinemaService) {
         this.movieService = movieService;
         this.cinemaService = cinemaService;

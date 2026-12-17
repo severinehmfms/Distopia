@@ -2,7 +2,6 @@ package fr.fms.Distopia.services;
 
 import fr.fms.Distopia.dao.MovieRepository;
 import fr.fms.Distopia.dao.SessionRepository;
-import fr.fms.Distopia.entities.City;
 import fr.fms.Distopia.entities.Movie;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
@@ -13,15 +12,19 @@ import org.springframework.stereotype.Service;
 import java.util.List;
 import java.util.Optional;
 
+/**
+ * Classe de services pour les films
+ */
 @Service
 public class MovieService {
     private final MovieRepository movieRepository;
-    private final SessionRepository sessionRepository;
 
-    //On injecte les dépendances
-    public MovieService(MovieRepository movieRepository, SessionRepository sessionRepository) {
+    /**
+     * Constructeur avec injection des dépendances
+     * @param movieRepository
+     */
+    public MovieService(MovieRepository movieRepository) {
         this.movieRepository = movieRepository;
-        this.sessionRepository = sessionRepository;
     }
 
     /**
@@ -77,7 +80,5 @@ public class MovieService {
             return movieRepository.searchAllMoviesByCinema(pageable, idCinema);
         }
     }
-
-
 
 }

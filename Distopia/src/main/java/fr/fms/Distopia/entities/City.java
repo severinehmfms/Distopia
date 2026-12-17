@@ -10,7 +10,16 @@ import java.util.Collection;
 @Entity
 @AllArgsConstructor
 @NoArgsConstructor
-//@RequiredArgsConstructor
+
+/**
+ * Représente une ville avec son nom
+ * <p>On ne peut pas supprimer une ville qui contient au moins un cinéma</p>
+ *
+ * <p>Attributs :</p>
+ * <ul>
+ *     <li>{@link #name} — nom de la ville</li>
+ * </ul>
+ */
 
 @ToString
 @Getter

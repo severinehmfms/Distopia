@@ -4,17 +4,9 @@ import fr.fms.Distopia.dao.CinemaRepository;
 import fr.fms.Distopia.dao.CityRepository;
 import fr.fms.Distopia.dao.MovieRepository;
 import fr.fms.Distopia.dao.SessionRepository;
-import fr.fms.Distopia.entities.Cinema;
-import fr.fms.Distopia.entities.City;
-import fr.fms.Distopia.entities.Movie;
-import fr.fms.Distopia.entities.Session;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
-
-import java.time.LocalDate;
-import java.time.LocalTime;
-import java.util.List;
 
 @SpringBootApplication
 public class DistopiaApplication  implements CommandLineRunner {

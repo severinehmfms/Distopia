@@ -11,11 +11,17 @@ import org.springframework.stereotype.Service;
 import java.util.List;
 import java.util.Optional;
 
+/**
+ * Classe de services pour les cinémas
+ */
 @Service
 public class CinemaService {
     private final CinemaRepository cinemaRepository;
 
-    //Injection des dépendances
+    /**
+     * Constructeur avec injection des dépendances
+     * @param cinemaRepository
+     */
     public CinemaService(CinemaRepository cinemaRepository) {
         this.cinemaRepository = cinemaRepository;
     }
@@ -30,7 +36,7 @@ public class CinemaService {
     }
 
     /**
-     * Fonction qui va retourner les cinémas appartenant à une ville
+     * Fonction qui va retourner tous les cinémas d'une ville
      * @param idCity
      * @return
      */
@@ -39,7 +45,7 @@ public class CinemaService {
     }
 
     /**
-     * Fonction qui teste si au moins un cinéma est relié à la ville
+     * Fonction qui teste si au moins un cinéma est relié à la ville dont l'id est en paramètre
      * @param idCity
      * @return
      */
@@ -51,7 +57,6 @@ public class CinemaService {
             return true;
         }
     }
-
 
     /**
      * Fonction qui va retourner la liste de tous les cinémas
@@ -88,11 +93,10 @@ public class CinemaService {
     }
 
     /**
-     * Fonction pour la suppression d'un cinéma
+     * Fonction pour supprimer un cinéma
      * @param id
      */
     public void deleteCinema(Long id) {
-        //TODO Si un cinéma contient des séances il faut aussi les supprimer : normalement c'est bon il faudra vérifier
         cinemaRepository.deleteById(id);
     }
 
@@ -103,6 +107,5 @@ public class CinemaService {
     public void saveCinema(Cinema cinema) {
         cinemaRepository.save(cinema);
     }
-
 
 }

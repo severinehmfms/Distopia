@@ -1,18 +1,15 @@
 package fr.fms.Distopia.web;
 
 import fr.fms.Distopia.entities.Cinema;
-import fr.fms.Distopia.entities.City;
 import fr.fms.Distopia.entities.Movie;
 import fr.fms.Distopia.entities.Session;
 import fr.fms.Distopia.services.CinemaService;
 import fr.fms.Distopia.services.MovieService;
 import fr.fms.Distopia.services.SessionService;
 import jakarta.validation.Valid;
-import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
-import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -21,13 +18,21 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import java.util.List;
 import java.util.Optional;
 
+/**
+ * Classe controleur pour les séances
+ */
 @Controller
 public class SessionController {
     private final CinemaService cinemaService;
     private final SessionService sessionService;
     private final MovieService movieService;
 
-    //Injections des dépendances
+    /**
+     * Constructeur avec injection des dépendances
+     * @param cinemaService
+     * @param sessionService
+     * @param movieService
+     */
     public SessionController(CinemaService cinemaService, SessionService sessionService, MovieService movieService) {
         this.cinemaService = cinemaService;
         this.sessionService = sessionService;
@@ -199,7 +204,6 @@ public class SessionController {
 
        //On va récupérer la liste des séances associées à l'id du cinéma, et/ou l'id du film
         List<Session> sessions = sessionService.getSessionsByCinemaAndMovie(idCinema, idMovie);
-        //Page<Session> seances = sessionService.searchSessions(idCinema, idMovie);
 
         //On envoie au template la liste des cinémas
         model.addAttribute("listSessions", sessions);
@@ -214,7 +218,5 @@ public class SessionController {
 
         return "sessions"; //On renvoit sur le template sessions.html
     }
-
-
 
 }

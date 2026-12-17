@@ -18,25 +18,23 @@ import jakarta.validation.Valid;
 import java.util.List;
 import java.util.Optional;
 
+/**
+ * Classe controleur pour les cinémas
+ */
 @Controller
 public class CinemaController {
     private final CinemaService cinemaService;
     private final CityService cityService;
 
-    //Injection des dépendances
+    /**
+     * Constructeur avec injection des dépendances
+     * @param cinemaService
+     * @param cityService
+     */
     public CinemaController(CinemaService cinemaService, CityService cityService) {
         this.cinemaService = cinemaService;
         this.cityService = cityService;
     }
-
-    /*
-    @GetMapping("/index")
-    public String index(Model model){
-        List<Cinema> cinemas = cinemaService.getAllCinemas();
-
-        model.addAttribute("listCinemas", cinemas);
-        return "cinemas";
-    }*/
 
     @GetMapping("/index")
     public String index(Model model,

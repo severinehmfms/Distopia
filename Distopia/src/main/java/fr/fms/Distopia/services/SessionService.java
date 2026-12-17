@@ -7,10 +7,17 @@ import org.springframework.stereotype.Service;
 
 import java.util.List;
 
+/**
+ * Classe de services pour les séances
+ */
 @Service
 public class SessionService {
     private final SessionRepository sessionRepository;
 
+    /**
+     * Constructeur avec injection des dépendances
+     * @param sessionRepository
+     */
     public SessionService(SessionRepository sessionRepository) {
         this.sessionRepository = sessionRepository;
     }

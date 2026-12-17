@@ -18,17 +18,19 @@
             <div class="alert alert-danger" role="alert" th:if="${error}" th:text="${error}"></div>
 
             <div class="card-body">
-<!--                <a class="nav-link text-secondary" th:href="@{/cinema}"> Ajouter un cinéma </a>-->
 
                 <form th:action="@{/index}" method="get">
                     <div class="input-group mb-3">
+                        <span class="input-group-text" id="basic-keyword">Recherche par mot clé</span>
                         <input id="keyword"
                                type="text"
                                name="keyword"
                                class="form-control"
                                th:value="${keyword}" onchange="this.form.submit()">
-
-                        <select name="cityChoice" class="form-select" onchange="this.form.submit()">
+                    </div>
+                    <div class="input-group mb-3">
+                        <span class="input-group-text" id="basic-cityChoice">Recherche par ville</span>
+                        <select id="cityChoice" name="cityChoice" class="form-select" onchange="this.form.submit()">
                             <option value="">-- Choisir une ville --</option>
                             <option th:each="city : ${listCities}"
                                     th:value="${city.id}"
@@ -37,7 +39,8 @@
                             >
                             </option>
                         </select>
-
+                    </div>
+                    <div class="input-group mb-3">
                         <button type="submit" class="btn btn-light">
                             Rechercher
                         </button>

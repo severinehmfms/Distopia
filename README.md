@@ -10,16 +10,16 @@ L’administrateur doit pouvoir ajouter/modifier/supprimer une ou plusieurs vill
 Conception d'une application web Spring MVC. 
 
 
-###Environnement : Java, Base de données MariaDB, Maven
+### Environnement : Java, Base de données MariaDB, Maven
 
-###Dépendances : Lombok, Spring Data JPA, MariaDB Driver, Thymeleaf, Spring Web
+### Dépendances : Lombok, Spring Data JPA, MariaDB Driver, Thymeleaf, Spring Web
 
-###Versions : 
+### Versions : 
 Java 17
 Spring Boot 4.2.1
 Bootstrap 5.3.9 
 
-###Installation :
+### Installation :
 -Installation préalable de MariaDB
 -Cloner le dépôt GIT
 -Configurer l'accès à la base de données dans le fichier application.properties

@@ -19,7 +19,7 @@ package "Services" #E3DFF2 {
     }
 }
 
-package "Model" #DDDDDD {
+package "Entities" #DDDDDD {
     City-right[hidden]-Cinema
     Cinema-right[hidden]-Session
     Movie-right[hidden]-Session
@@ -59,8 +59,8 @@ package "Repository" #FCF4F2 {
 
 ' Relations entre les classes dans le model
 
-City "1" -- "1..*" Cinema
-Cinema "1" -- "1..*" Session
+City "1" -- "0..*" Cinema
+Cinema "1" -- "0..*" Session
 Session "0..*" -- "1" Movie
 
 Application ..> CityService

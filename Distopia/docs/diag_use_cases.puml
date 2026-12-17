@@ -6,6 +6,8 @@ left to right direction
 actor "Utilisateur simple, connecté" as Utilisateur
 actor "Administrateur" as Admin
 
+Utilisateur <|-- Admin
+
 rectangle "Distopia" {
     usecase "Afficher les cinémas" as UC1
     usecase "Afficher les films" as UC2
@@ -20,8 +22,6 @@ usecase "Authentification admin" as UC6
 Utilisateur --> UC1
 Utilisateur --> UC2
 
-Admin --> UC1
-Admin --> UC2
 Admin --> UC3
 Admin --> UC4
 

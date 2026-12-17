@@ -4,28 +4,65 @@
 actor Utilisateur
 
 participant "Navigateur" as Browser
-participant "DispatcherServlet (Controleur)" as Controller
+participant "Controleur" as Controller
 participant "Services (Couche métier)" as Services
-database "Repository, accès MariaDB" as DAO
+participant "Repository (Couche DAO)" as DAO
+database "BD MariaDB" as BD
 
+activate Utilisateur
 Utilisateur -> Browser : Accueil : Afficher les cinémas
+activate Browser
 Browser -> Controller : GET /index/
+deactivate Browser
+activate Controller
 Controller -> Services : Appel de CinemaService
+deactivate Controller
+activate Services
 Services -> DAO : Appel de CinemaRepository
-DAO --->> Services : Renvoie la liste des cinémas de la base
+deactivate Services
+activate DAO
+DAO -> BD : Requête dans la base
+deactivate DAO
+activate BD
+BD -->> DAO : Renvoie les cinémas de la base
+deactivate BD
+activate DAO
+DAO --->> Services : Renvoie la liste des cinémas
+deactivate DAO
+activate Services
 Services --->> Controller : Renvoie la liste des cinémas
+deactivate Services
+activate Controller
 Controller --->> Browser : Renvoie sur le template(index.html)
+deactivate Controller
+activate Browser
 Browser --->> Utilisateur : Affiche la page HTML
 
 Utilisateur -> Browser : Accueil : Afficher les films pour un cinéma
-Browser -> Controller : GET /films/
+Browser -> Controller : GET /movies?idCinema=<idCinema>/
+deactivate Browser
+activate Controller
 Controller -> Services : Appel de MovieService
+deactivate Controller
+activate Services
 Services -> DAO : Appel de MovieRepository
+deactivate Services
+activate DAO
+DAO -> BD : Requête dans la base
+deactivate DAO
+activate BD
+BD -->> DAO : Renvoie les films de la base
+deactivate BD
+activate DAO
 DAO --->> Services : Renvoie la liste des films
+deactivate DAO
+activate Services
 Services --->> Controller : Renvoie la liste des films
+deactivate Services
+activate Controller
 Controller --->> Browser : Renvoie sur le template(films.html)
+deactivate Controller
+activate Browser
 Browser --->> Utilisateur : Affiche la page HTML
-
-
 
 @enduml

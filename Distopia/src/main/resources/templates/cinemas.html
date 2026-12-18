@@ -114,7 +114,7 @@
                         th:classappend="${i == listCinemas.number} ? 'active' : ''" >
 
                         <a class="page-link"
-                           th:href="@{/index(page=${i}, keyword=${keyword}, cityChoice=${cityChoice})}"
+                           th:href="@{/index(page=${i+1}, keyword=${keyword}, cityChoice=${cityChoice})}"
                            th:text="${i + 1}">
                         </a>
 

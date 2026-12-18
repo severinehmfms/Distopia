@@ -87,7 +87,7 @@
                             th:classappend="${i == listMovies.number} ? 'active' : ''" >
 
                             <a class="page-link"
-                               th:href="@{/movies(pageMovies=${i})}"
+                               th:href="@{/movies(pageMovies=${i+1})}"
                                th:text="${i + 1}">
                             </a>
 

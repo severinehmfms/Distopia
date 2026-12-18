@@ -38,7 +38,7 @@ public class CinemaController {
 
     @GetMapping("/index")
     public String index(Model model,
-                        @RequestParam(name="page", defaultValue="0")int page,
+                        @RequestParam(name="page", defaultValue="1")int page,
                         @RequestParam(name="keyword", defaultValue="")String keyword,
                         @RequestParam(name="cityChoice", defaultValue="0")int cityChoice
     ){
@@ -47,7 +47,8 @@ public class CinemaController {
         List<City> cities = cityService.getAllCities();
 
         //On récupère la liste des cinémas qui correspondent aux critères de recherche
-        Page<Cinema> cinemas = cinemaService.searchCinemas(keyword, page, 6, cityChoice);
+        if (page==0) page = 1;
+        Page<Cinema> cinemas = cinemaService.searchCinemas(keyword, page-1, 6, cityChoice);
 
         //On envoie au template la liste des cinémas
         model.addAttribute("listCinemas", cinemas);

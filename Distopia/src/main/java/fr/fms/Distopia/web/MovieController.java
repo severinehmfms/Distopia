@@ -38,7 +38,7 @@ public class MovieController {
     @RequestMapping(value = "/movies",
             method = {RequestMethod.GET, RequestMethod.POST})
     public String showMovies(Model model,
-                             @RequestParam(name="pageMovies", defaultValue="0")int pageMovies,
+                             @RequestParam(name="pageMovies", defaultValue="1")int pageMovies,
                              @RequestParam(name="cinemaChoice", defaultValue="0")Long cinemaChoice
     ){
 
@@ -46,7 +46,8 @@ public class MovieController {
         List<Cinema> cinemas = cinemaService.getAllCinemas();
 
         //On va récupérer la liste des films pour le cinéma choisi
-        Page<Movie> movies = movieService.getMoviesByCinema(pageMovies, 5, cinemaChoice);
+        if (pageMovies==0) pageMovies = 1;
+        Page<Movie> movies = movieService.getMoviesByCinema(pageMovies-1, 5, cinemaChoice);
 
         //On envoie au template la liste des cinémas pour la liste déroulante
         model.addAttribute("listCinemas", cinemas);
